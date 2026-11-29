@@ -51,7 +51,15 @@ class FakeApi:
             items = [{"sha": sha(i), "parents": [{}] * (2 if i % MERGE_EVERY == 0 else 1)}
                      for i in range(lo, min(lo + per, N))]
             return {"total_commits": N, "ahead_by": N, "commits": items}
+        # Upstream 37a84d0a3e (2026-11-17) moved OpenSTA from src/sta to openroad/sta:
+        # the pin predates it (openroad/sta is a 404 there), HEAD has only the new path.
+        if "/contents/openroad/sta" in path:
+            if params.get("ref") == PIN:
+                raise uw.urllib.error.HTTPError(path, 404, "Not Found", {}, None)
+            return {"sha": "e" * 40}
         if "/contents/src/sta" in path:
+            if params.get("ref") == HEAD:
+                raise uw.urllib.error.HTTPError(path, 404, "Not Found", {}, None)
             return {"sha": "d" * 40}
         if "/commits/" in path:
             s = path.rsplit("/", 1)[1]
@@ -155,6 +163,20 @@ class Digest(unittest.TestCase):
             with open(os.path.join(t, "out", "latest.md")) as fh:
                 body = fh.read()
         self.assertIn("commit details stopped at 5 of 450 (HTTP 403)", body)
+
+
+
+class SubmodulePath(unittest.TestCase):
+    """submodule_sha tries openroad/sta (post-rename) then src/sta (pre-rename refs)."""
+
+    def setUp(self):
+        uw.api = FakeApi()
+
+    def test_head_reads_new_path(self):
+        self.assertEqual(uw.submodule_sha(HEAD), "e" * 40)
+
+    def test_pin_falls_back_to_old_path(self):
+        self.assertEqual(uw.submodule_sha(PIN), "d" * 40)
 
 
 if __name__ == "__main__":
