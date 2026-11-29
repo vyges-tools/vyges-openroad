@@ -1,526 +1,666 @@
-# Upstream OpenROAD — weekly digest 2026-11-14
+# Upstream OpenROAD — weekly digest 2026-11-29
 
-- Pinned: `4155ac310149` · master: `a8aca68d2018` · 674 commits ahead (178 non-merge)
-- OpenSTA submodule: `cc9027d65` → `2947a0cab` (71 commits)
-- Window for pull requests and issues: updated since 2026-11-07
+- Pinned: `f11b4276ba23` · master: `66a862c61e21` · 529 commits ahead (529 listed, 349 non-merge)
+- OpenSTA submodule: `4e6ff5447` → `39f9dec68` (28 commits)
+- Window for pull requests and issues: updated since 2026-11-22
+- Coverage warning: 63c4cfb238: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: 025ef1297e: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: f270037059: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: bb751a8e7a: 35 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: bcc575f2bd: 3 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: c5e96a5ec8: 3 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: 375be118bf: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: fa557c5c22: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: 7260f44dad: 1 file(s) with no diff returned (too large); their functions and build lines are not read
+- Coverage warning: 4f4d6bde86: 1 file(s) with no diff returned (too large); their functions and build lines are not read
 
 ## Behaviour changes (regression goldens updated)
 
 | Module | Commit | Title | Goldens |
 |---|---|---|---|
-| dft | `29432e0625` | dft: add scan optimization algorithm source files | dft_man_tcl_check.ok, dft_readme_msgs_check.ok, place_sort_sky130.ok, scandef_sky130.defok |
-| dft | `4923866d03` | dft: add scan_opt regression/CI test | scan_opt_sky130.ok, scan_opt_sky130.vok |
-| dft | `d7597ff53f` | dft: revert changes in tests targetting the architect | place_sort_sky130.ok |
-| dft | `fb394a30d5` | dft: rever scandef tests | scandef_sky130.defok |
-| mpl | `dfb7cc1cf9` | web: add a Clusters panel and a cluster coloring overlay | keep_clustering_data_existing_group.defok, keep_clustering_data_existing_group.ok |
-| mpl | `25265c5067` | mpl: revert the pre-existing dbGroup handling | keep_clustering_data_existing_group.defok, keep_clustering_data_existing_group.ok |
-| grt | `baed7deb32` | grt: restart the first soft-NDR demotion from the initial routing | soft_ndr_4w_6s.guideok, soft_ndr_4w_6s.ok, soft_ndr_escalation.guideok, soft_ndr_escalation.ok |
-| grt | `5f764243a3` | grt: replace the NDR overflow multiplier with NDR deficits | ndr_1w_3s.guideok, ndr_1w_3s.ok, soft_ndr_4w_6s.guideok, soft_ndr_4w_6s.ok, soft_ndr_escalation.guideok, soft_ndr_escalation.ok |
-| dpl | `acabd565a7` | dpl: refresh fixed macro regression outputs | cell_on_block1.ok, cell_on_block2.ok, max_disp1.ok, obstruction2.ok |
-| rsz | `fa4da7dab1` | rsz: Tighten driver sizing checks in fullyRebuffer | rebuffer_size_driver.ok, rebuffer_size_driver_guards.ok, repair_setup7_limit.ok, report_buffers_ihp.ok |
-| rsz | `531f7a1a45` | rsz: Check upstream stages and other inputs before a driver resize | rebuffer_size_driver_checks.ok |
-| rsz | `d2cf36aab9` | rsz: Bound every other arc of a resized driver | rebuffer_size_driver_checks.ok |
-| rsz | `da967cae63` | rsz: Charge the slowest upstream driver on the timing-path input | rebuffer_size_driver_checks.ok |
-| rsz | `3bec6bfc79` | rsz: Prefer the driving cell for a top-level input's resistance | rebuffer_size_driver_checks.ok |
-| rsz | `c524fe2f35` | rsz: Take equal-area driver swaps only on near-critical nets | rebuffer_size_driver_tiebreak.ok |
-| rsz | `08357fdcd5` | test: Cover the sequential and multi-output guards of driver sizing | rebuffer_size_driver_checks.ok, rebuffer_size_driver_tiebreak.ok |
-| rsz | `76f37439ac` | rsz: Check a driver candidate against its rebuffered output's limits | rebuffer_size_driver_port_cap.ok |
-| rsz | `953e442167` | test: Isolate the driver candidate max capacitance check | rebuffer_size_driver_checks.ok |
-| ppl | `17c7f9cbd4` | ppl: make place_pin snap to edge for all floorplans | place_pin_polygon_blocked.defok, place_pin_polygon_blocked.ok, place_pin_polygon_l.defok, place_pin_polygon_l.ok, place_pin_polygon_t.defok, place_pin_polygon_t.ok +2 |
-| grt | `03a913a622` | grt: update soft NDR goldens for per-edge NDR pricing | soft_ndr_4w_6s.guideok, soft_ndr_4w_6s.ok, soft_ndr_escalation.guideok, soft_ndr_escalation.ok |
-| rsz | `676677ec3c` | test: Update rebuffer delay estimate goldens | report_delay_estimator_rebuffer_fanout8.ok, report_delay_estimator_rebuffer_minimal.ok, report_delay_estimator_rebuffer_prebuffered.ok, report_delay_estimator_rebuffer_steiner.ok |
-| rsz | `cda63c4d9e` | test: Refresh parallel setup repair goldens | repair_setup_parallel_eval.ok, repair_setup_parallel_eval_max_util.ok, repair_setup_parallel_eval_threads.ok |
-| grt | `74d34bd075` | grt: fix stale NDR deficits and the 3D maze gate | ndr_1w_3s.ok |
-| psm | `946aa96f4b` | psm: remove solution when voltage or powers are modified | gcd_no_vsrc_reuse_change_voltage.ok |
-| grt | `f0dcd2c370` | grt: 3d fastroute data structure and optimizations | res_aware_nets_percentage.guideok, res_aware_nets_percentage.ok, resistance_aware_asap7_fr.guideok, resistance_aware_asap7_fr.ok |
-| rsz | `75339783ef` | update failing rsz tests | repair_design6.ok, repair_setup_reroute1.ok, repair_setup_reroute2.ok |
-| grt | `2e3307cd84` | grt: restore second call to mazeRouteMSMDOrder3D() | res_aware_nets_percentage.guideok, res_aware_nets_percentage.ok, resistance_aware_asap7_fr.guideok, resistance_aware_asap7_fr.ok |
-| rsz | `2e3307cd84` | grt: restore second call to mazeRouteMSMDOrder3D() | repair_design6.ok, repair_setup_reroute1.ok, repair_setup_reroute2.ok |
-| rcx | `cf1c3b1c28` | odb: ensure single binding point if a pin contain multiple wire segments | colinear_vertices_inside_bpin.ok, colinear_vertices_inside_bpin.spefok |
+| ram | `83440a4f80` | ram: update golden .ok files to include timing and power report | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.ok, make_8x8_mux4_sky130.ok +1 |
+| ram | `63c4cfb238` | ram: update golden files and BUILD for all regression tests | make_7x7_2r1w_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.defok, make_8x8_latch_sky130.lefok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.lefok +3 |
+| ram | `025ef1297e` | ram: use sta units for timing and power log output, update latch tcl to specify cell | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.defok, make_8x8_latch_sky130.lefok, make_8x8_latch_sky130.ok +3 |
+| ram | `7f6271e12e` | ram: move reportTimingPower() to public method and add a tcl wrapper to call it at the end of generate_ram after filler insertion and routing | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.ok, make_8x8_mux4_sky130.ok +1 |
+| ram | `c121752782` | ram: restrict timing report to functional real data endpoints like storage/latch D pins and primary Q outputs | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.ok, make_8x8_mux4_sky130.ok +1 |
+| ram | `07a3ee1dbb` | ram: change reportTimingAndPower to include all non clock pins for analysis, run parasitic estimation before analysis | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.ok, make_8x8_mux4_sky130.ok +1 |
+| ram | `06eb442f5b` | ram: restrict reportTimingAndPower to non-clock inputs to all outputs | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.ok, make_8x8_sky130.ok |
+| rsz | `0f3effe3ac` | rsz: report BufferMove-inserted buffers as touched | clone_flat.ok, clone_flat_out.vok, repair_fanout7.ok, repair_fanout7_multi.ok, repair_fanout7_skip_pin_swap.ok, repair_fanout8.ok +3 |
+| ram | `ade7484337` | ram: remove stray local test files and restore upstream test files | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_latch_sky130.lefok, make_8x8_latch_sky130.ok, make_8x8_mux2_sky130.lefok +4 |
+| ram | `2bfbf560e8` | ram: use critical path delay obtained from timing analysis as clock period for power report | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_sky130.ok |
+| rsz | `6d892a6bf2` | rsz: let buffer removal undo a driver's rebuffering once | clone_flat.ok, clone_flat_out.vok, repair_fanout7.ok, repair_fanout7_multi.ok, repair_fanout7_skip_pin_swap.ok, repair_fanout8.ok +3 |
+| ram | `d71364383b` | ram: update golden files after merging upstream master | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_sky130.ok |
+| rsz | `e547a055fb` | rsz: add report_placement_density | report_placement_density.ok, rsz_readme_msgs_check.ok |
+| ram | `d812a15260` | ram: include clock gate enables as timing endpoints, report power at max frequency and energy efficiency | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_sky130.ok |
+| odb | `1c0ea0a779` | odb: LEF parser stores LEF58_ENCLOSURETABLE instead of discarding it | write_lef_and_def.lefok |
+| ram | `2fb642d40e` | ram: update golden files after merging upstream master | make_7x7_2r1w_nangate45.ok, make_7x7_nangate45.ok, make_8x8_2r1w_sky130.ok, make_8x8_sky130.ok |
+| rsz | `244672b33e` | rsz: Clear the VT equivalent cache when dont_use changes | repair_setup_vt_swap_unset_dont_use.ok |
+| rsz | `c963c02682` | rsz: Let VT swap move dont_use VT cells to the usable VT | repair_setup_parallel_eval_vt_swap_dont_use.ok |
+| rsz | `41708be613` | rsz: Cover LEGACY VT swap and stale VT data after dont_use changes | repair_setup_vt_swap_dont_use.ok, repair_setup_vt_swap_unset_dont_use.ok, repair_setup_vt_swap_unset_dont_use_no_pruning.ok |
+| rsz | `29ca42b8f3` | test: Update repair_setup_vt_swap_unset_dont_use golden log after master merge | repair_setup_vt_swap_unset_dont_use.ok |
+| grt | `c6ab4d87c7` | grt: connect pad pins at their core-facing edge | pad_pin_edge.ok, pad_pin_edge_cugr.ok |
+| rsz | `fe8530b208` | rsz, dbSta: fix repair_clock_inverters crash on hierarchical netlists | repair_clk_inverters2_hier.ok |
+| rsz | `c3996ab60f` | rsz: bin placement density by global routing gcells | report_placement_density.ok |
+| rsz | `fbda896123` | rsz: Preserve hierarchical clock connections when cloning inverters | repair_clk_inverters1.ok, repair_clk_inverters2_hier.ok, repair_clk_inverters3_hier.ok, repair_clk_inverters4_hier.ok |
+| rsz | `81dcde67ee` | test: Cover clock inverter repair across sibling modules | repair_clk_inverters5_hier.ok |
+| rsz | `87c924ca0a` | rsz: Guard clock cloning and reuse insertion for output ports | repair_clk_inverters4_hier.ok, repair_clk_inverters6_hier.ok, repair_clk_inverters7.ok |
+| rsz | `e17ea76401` | rsz: Guard clock inverter cloning and normalize clone names | repair_clk_inverters10_floating.ok, repair_clk_inverters8_hier.ok, repair_clk_inverters9_flat_link.ok |
+| rsz | `b72407df4e` | rsz: Warn when clock inverter repair skips a protected load | repair_clk_inverters6_hier.ok |
+| dpl | `c0e87a7cab` | dpl: negotiation, fixes for diamond recoveries, | cell_on_block2.ok, fragmented_row03.ok, report_failures.ok |
+| rsz | `48b32218d8` | rsz: Warn about changed hierarchical clock polarity | repair_clk_inverters11_hier_sdc.ok, repair_clk_inverters2_hier.ok, repair_clk_inverters3_hier.ok, repair_clk_inverters4_hier.ok, repair_clk_inverters5_hier.ok |
+| rsz | `af4cfbab2d` | statetable H/L rows, capture-register VT swap, clock load-slew limits | repair_design6.ok, repair_setup_path2.ok, repair_wire1.ok, repair_wire10.ok |
+| odb | `74323c4e07` | odb: add warning to inform the user that LEF58_VOLTAGESPACING is not currently used | create_sboxes.ok, def_parser.ok, dont_touch.ok, dump_nets.ok, dump_via_rules.ok, dump_vias.ok +14 |
+| rsz | `47b9f71712` | rsz: classify register outputs by arcs; capture VT sweep for PARALLEL_EVAL | repair_setup_dont_touch_sizeup.ok, repair_setup_invalid_phase.ok, repair_setup_parallel_eval.ok, repair_setup_parallel_eval_all_moves.ok, repair_setup_parallel_eval_default_sequence.ok, repair_setup_parallel_eval_effort.ok +9 |
+| (top) | `1199aa6981` | rsz: Refresh goldens after the master merge | clone_flat.ok, clone_flat_out.vok, repair_fanout7.ok, repair_fanout7_multi.ok, repair_fanout7_skip_pin_swap.ok, repair_fanout8.ok +8 |
+| (top) | `51fa4e7de7` | rsz: Preserve constrained clock inverter boundaries | repair_clk_inverters11_hier_sdc.ok, repair_clk_inverters12_hier_pin_sdc.ok, repair_clk_inverters2_hier.ok, repair_clk_inverters3_hier.ok, repair_clk_inverters4_hier.ok, repair_clk_inverters5_hier.ok |
+| (top) | `68ce61af27` | rsz: Reuse buffer removal SDC guard for clock inverters | remove_buffers_sdc_instance.ok, repair_clk_inverters11_hier_sdc.ok, repair_clk_inverters12_inv_pin_sdc.ok |
+| (top) | `c5b3db8067` | rsz: Leave cells without implant layers out of VT categories | report_buffers_gf180.ok, report_buffers_ihp.ok, report_buffers_nangate45.ok, report_buffers_sky130hd.ok, report_buffers_sky130hs.ok |
+| (top) | `e1a83b42b7` | rsz: Block removal of every BufferMove-inserted buffer | clone_flat.ok, clone_flat_out.vok, repair_fanout7.ok, repair_fanout7_multi.ok, repair_fanout7_skip_pin_swap.ok, repair_fanout8.ok +10 |
+| (top) | `e250833b3a` | ifp: align symmetric multi-height site rows by power rail phase | multi_height_power_offset.defok, multi_height_power_offset.ok, multi_height_power_offset_polygon.ok |
+| (top) | `eb753f55e7` | dbSta: link_hier_module adds a module to a loaded hierarchical design | link_hier_module1.ok |
+| (top) | `3e21775866` | rsz: repair_timing -path_group takes a group the SDC defines | repair_timing_path_group7.ok |
+| (top) | `9c31645d54` | dbSta: link_hier_module's messages take ids nothing else uses | link_hier_module1.ok |
+| (top) | `1df36bc6d5` | gpl, ppl: rename set/reset/report_place_config to *_placer_config | placer_config.ok |
+| (top) | `1bc0c4bf1f` | grt: keep covered ports on their pin's position after guide reload | pad_pin_edge_odb_roundtrip.ok |
+| (top) | `c184b0b12d` | odb: remove ODB-1222 voltage spacing warning | create_sboxes.ok, def_parser.ok, dont_touch.ok, dump_nets.ok, dump_via_rules.ok, dump_vias.ok +14 |
+| (top) | `bb0ffac698` | dft, gpl: keep SDC constraints when scan_replace and cluster_flops replace flops | scan_replace_sdc_sky130.ok, mbff_sdc.ok |
+| (top) | `573eee411d` | grt: test pads on every edge and CUGR guide restore | pad_pin_edge.ok, pad_pin_edge_cugr.ok, pad_pin_edge_odb_roundtrip.ok, pad_pin_edge_restore_cugr.guideok, pad_pin_edge_restore_cugr.ok |
+| (top) | `4982f3432c` | rework InitialPlace solver to avoid singular matrix | convergence01.defok, convergence01.ok, region01.ok, simple01-rd.defok, simple01-rd.ok, simple01-td-net-percentage.defok +22 |
+| (top) | `5d2a257fd5` | rsz: Refresh goldens after the second master merge | repair_setup_path1.ok, repair_setup_path11.ok, repair_setup_path16.ok, repair_setup_path19.ok |
+| (top) | `82b4d65412` | rsz: CRIT_VT_SWAP under an SDC path group swaps only the group's paths | repair_timing_path_group7.ok |
+| (top) | `3337edf0ea` | gpl: spread movable cells that start at the same location | region01.defok, region01.ok |
+| (top) | `81919c20e6` | gpl: spread only stacked cells with identical pins | region01.defok, region01.ok |
+| (top) | `f270037059` | gpl: write placed cells back at the center gpl placed them | cluster_place01.defok, cluster_place01.ok, convergence01.defok, convergence01.ok, diverge01.ok, error01.ok +29 |
+| (top) | `2dfe9a69d2` | grt: error on -end_incremental without -start_incremental | incremental_end_without_start.ok |
+| (top) | `f048711246` | dft: move disables on renamed ports in scan_replace | scan_replace_renamed_port_sky130.ok |
+| (top) | `466cd81f6d` | rsz: report an unknown repair_timing -sequence move as an error | repair_timing_option_errors.ok |
+| (top) | `bb751a8e7a` | grt: replace CUGR res-aware routing with a criticality-weighted delay cost | check_antennas_cugr.ok, clock_route_cugr.guideok, clock_route_cugr.ok, clock_route_cugr2.guideok, clock_route_cugr2.ok, critical_nets_percentage_cugr.guideok +81 |
+| (top) | `fff3d439e3` | grt: make CUGR timing driven whenever timing is available | cugr_adjustment1.ok, cugr_adjustment2.ok, cugr_adjustment3.ok, cugr_via_demand_disabled.ok, gcd_cugr.ok, global_route_rerun_cugr.ok +18 |
+| (top) | `bcc575f2bd` | grt: keep a track of headroom for CUGR's delay benefit | clock_route_cugr2.guideok, clock_route_cugr2.ok, critical_nets_percentage_cugr.guideok, critical_nets_percentage_cugr.ok, cugr_rrr_accept_stop.ok, incremental_repair_cugr.ok +22 |
+| (top) | `7445bc6396` | rsz: add blocked area to PlacementDensityGrid | report_placement_density.ok |
+| (top) | `a4362de3ae` | rsz: report an unknown -sequence move from parseMoveSequence() | repair_timing_sequence_error.ok |
+| (top) | `406cc9a0cb` | rsz: let callers release the placement density grid | report_placement_density.ok |
+| (top) | `d424bdf7f0` | rsz: warn that repair_timing -libraries is deprecated | repair_timing_deprecated_libraries.ok |
+| (top) | `c5e96a5ec8` | grt: price CUGR's delay cost per edge that lacks headroom | critical_nets_percentage_cugr.guideok, critical_nets_percentage_cugr.ok, cugr_rrr_accept_stop.ok, incremental_repair_cugr.ok, pin_access2_cugr.guideok, pin_access2_cugr.ok +10 |
+| (top) | `ac4314ccbd` | grt: keep a CUGR net's criticality when incremental routing rebuilds it | incremental_repair_cugr.ok |
+| (top) | `ed8dd24148` | regolden regressions | aes_asap7_vdd.ok, gcd_all_vss-em.rptok, gcd_em_test_vdd-em.rptok |
+| (top) | `a6c390dec1` | rsz: address PR review (preamble, dead code, comments, goldens) | repair_setup_capture_vt_parallel_eval.ok, repair_setup_crit_vt_capture.ok, repair_setup_dont_touch_sizeup.ok, repair_setup_parallel_eval.ok, repair_setup_parallel_eval_all_moves.ok, repair_setup_parallel_eval_default_sequence.ok +12 |
+| (top) | `d55ef21b59` | grt: renumber CUGR's two new messages to avoid duplicate IDs | resistance_aware_cugr.ok |
+| (top) | `1f8ce77b27` | grt: let a new net inherit CUGR criticality from the net it was split from | incremental_repair_cugr.ok |
+| (top) | `fa557c5c22` | grt, est: fix CUGR delay-cost loads on detours and per-scene RC fallback | pin_access_fallback_cugr.guideok, pin_access_fallback_cugr.ok |
+| (top) | `33d5918f87` | dpl: make the grid in legalCellPos when it has no pixels | insert_buffer_grt.ok |
+| (top) | `14c129dbeb` | grt: gate CUGR timing on SDC clocks and use port drive and load | est_rc_cugr1.ok, global_route_above_max_layer_cugr.guideok, global_route_above_max_layer_cugr.ok, incremental_deleted_net.ok, incremental_repair_cugr.ok, remove_buffers1_cugr.ok +24 |
+| (top) | `d2ab708bb0` | rsz: compute repairNetWire split length in double without subtraction | repair_clk_nets1.ok |
+| (top) | `df182be9a8` | rsz: -path_group docs and RSZ-0227 name SDC group_path groups | repair_timing_path_group1.ok |
+| (top) | `7260f44dad` | cgt: honor -dump_dir, deduplicate gate condition candidates, fix build timer | aes_nangate45.ok, aes_nangate45_gated.vok, countdown_asap7.ok, countdown_asap7_gated.vok, ibex_sky130hd.ok, ibex_sky130hd_gated.vok |
+| (top) | `cdd6ba4b96` | cut: split long functions and hide file-local helpers | blif_reader_const.def.ok |
+| (top) | `60a51a44db` | cut: report blif read errors instead of crashing or dropping drivers | blif_reader_no_tie.ok |
+
+## Build configuration (compiler flags, toolchain)
+
+- `f76bef9c40` Prefetch sv-elab changes via git — MODULE.bazel
+- `4da253329f` bazel: share module Tcl documentation checks — bazel/man_tcl_checker.bzl
+- `9d39544a3e` syn: Test building with sv-elab head — MODULE.bazel
+- `13424951f7` Get new sv-elab via BCR — MODULE.bazel
+- `f621bf987e` Re-lint bazelware — MODULE.bazel
 
 ## Commits by module (functions from the diff hunk headers)
 
-### web (62)
-- `a68c832dcc` web: render schematic cells with logic symbols — SelectHandler::handleSchematicCone, SelectHandler::handleSchematicFull, TEST_F, ioTypeToDirection, js_test
-- `e745e571c7` web: restore OpenROAD schematic symbol rendering — SelectHandler::handleSchematicCone, SelectHandler::handleSchematicFull, classifyGate, emitSchematicCell, ioTypeToDirection
-- `b45cc107ea` web: render schematic cells with OpenROAD logic symbols — SelectHandler::handleSchematicCone, SelectHandler::handleSchematicFull, TEST_F, canonicalizeCell, classifyGate, emitSchematicCell, findConnectedItermForPort, ioTypeToDirection, outputPin, outputPortReferencesState, schematicRegisterCell, scopeCssSelector …
-- `0a3bf0ec4a` test: update schematic widget symbol coverage — describe
-- `051b83b780` web: refine schematic register symbols — TEST_F, activeLowPortExpr, canonicalizeCell, classifyAoiOai, classifyRegister, describe, findConnectedItermForPort, ioTypeToDirection, js_test, makeClassOnlyInteractiveCell, makeCoordinateMappedCell, normalizedPortMap …
-- `6323da62e7` test: document schematic widget DOM setup — cell, js_test
-- `1737a99512` web: document schematic widget helpers
-- `c18cd425e2` Improve schematic rendering helpers — describe
-- `90fa3d3ead` web: add schematic back navigation — describe
-- `3123382e6b` web: guard null Liberty port and apply clang-format — TEST_F, classifyGate, struct GateClass
-- `7e5da030ee` web: capture schematic expand base before async request
-- `0b15a0812b` web: cache group bounds in schematic label placement sort
-- `ac50466ee1` web: show timing paths on the schematic view — TimingHandler::handleTimingHighlight, TimingHandler::handleTimingReport, TimingReport::expandPath, TimingReport::getReport, class TimingReport, describe, namespace web, serializeTimingNode
-- `88b3fc87a2` web: remove dead and duplicated schematic measurement helpers
-- `dc5e3739fa` web: fold schematic test cell builders together and cover the inspect guard — describe, makeWidget
-- `4bd588c23c` web: tidy register classification and document gate symbol hints — classifyGate, classifyRegister, outputPortReferencesState
-- `0880d48d50` web: stop calling the deprecated LibertyCell::hasSequentials — classifyRegister
-- `c3b7b0d835` web: explain why the schematic replaced its pre-existing behaviour — classifyGate, emitSchematicCell
-- `8e5871a56d` web: rebuild the schematic from the selected timing path — SelectHandler::handleSchematicCone, SelectHandler::handleSchematicFull, SelectHandler::registerRequests, class SelectHandler, describe, emitSchematicCell, struct WebSocketRequest
-- `28af12cb44` web: stop touching master's code where the feature did not need it — canonicalizeCell, scopeCssSelector, skinPidForGatePort
-- `91a2b4e639` web: explain the remaining schematic rewrites — skinPidForGatePort
-- `dfb7cc1cf9` web: add a Clusters panel and a cluster coloring overlay — SelectHandler::handleSelect, SelectHandler::handleSelectFanoutBin, SelectHandler::handleSelectLayer, SelectHandler::registerRequests, TEST_F, TileGenerator::eagerInit, TileGenerator::generateTile, TileGenerator::geomCache, TileGenerator::renderTileBuffer, TileGenerator::saveImage, TileGenerator::saveImageLayerOrder, TileHandler::handleModuleHierarchy …
-- `4a20e9b08a` web: move the Clusters panel into the Hierarchy tab — GroupReport::getReport, SelectHandler::handleFindObjects, SelectHandler::handleSelectGroup, SelectHandler::handleSelectLayer, TEST, TEST_F, TileGenerator::eagerInit, TileGenerator::renderTileBuffer, TileGenerator::saveImage, TileGenerator::saveImageLayerOrder, TileVisibility::parseFromJson, WebServer::saveReport …
-- `036fe54759` web: keep a hidden Hierarchy view from collapsing its columns — collectMultiHighlightShapes, describe, function, highlightColors, makeResizableHeaders, showHierarchyView
-- `8f741242b9` web: tidy up the hidden-view render fix — describe, js_test, makeResizableHeaders
-- `79fbfab9f3` web: name the Hierarchy panel's sources in its dropdown — createMenuBar, describe
-- `656148b9b2` web: hide the color overlays with the instances they fill — TEST_F, TileGenerator::renderTileBuffer
-- `80cbc93b45` web: assert the overlay gate is per cell type — TEST_F
-- `6c7007df86` web: check the overlay color map before classifying the instance — TileGenerator::renderTileBuffer
-- `c305e41b93` web: give the find_objects union bbox its own key — SelectHandler::handleFindObjects, SelectHandler::handleSelectGroup, SelectHandler::handleSelectNetLengthBin, TEST_F, class FakeGroupDescriptor : public gui::Descriptor, class GroupSelectTest : public tst::Nangate45Fixture, describe, showFindDialog
-- `5100347b78` web: drive both hierarchy overlays from one Display Controls checkbox — SelectHandler::handleSelectGroup, buildTileRequestFor, computeEffectiveColors, createMenuBar, createMockApp, describe, highlightColors, isStaticMode, populateDisplayControls, visibleViews
-- `bd4da94373` web: finish schematic timing path view — SelectHandler::handleSchematicCone, TEST_F, activeLowPortExpr, buildSchematicNetlist, canonicalizeCell, class TimingReport, classifyAoiOai, classifyGate, classifyRegister, createMockApp, describe, emitSchematicCell …
-- `7153cd6f2a` web: make standard symbols the only schematic view — SelectHandler::handleSchematicFull, SelectHandler::handleSchematicPath, addRegisterOutputs, buildSchematicNetlist, canonicalizeCell, classifyAoiOai, classifyRegister, createMockApp, describe, emitSchematicCell, findItermForPort, outputPortReferencesState
-- `6b4311a22b` Update src/web/docs/server-api.md
-- `bfd2c23ecc` web: keep the hierarchy coloring when its tab is closed — describe
-- `49eea29229` web: give the overlay warning its own message id — TileGenerator::renderImageBuffer
-- `b15bd0f746` web: paint the saved image on the viewer's background — TEST_F, TileGenerator::renderImageBuffer, WebServer::saveImage, class TileGenerator, gtest_discover_tests, handleImageDownload, parseIntExact, parseVis
-- `002ac24326` web: give every empty tile the same 1x1 blank — buildTileRequest, createOverlayTileLayer, createWebSocketTileLayer, describe, extend, import
-- `56be15cb24` web: let the Hierarchy view checkbox drive the coloring — TEST_F, TileGenerator::clearOverlayCaches, TileGenerator::dropOverlayCachesIfStale, TileGenerator::renderImageBuffer, TileGenerator::saveImage, TileHandler::handleSetOwnerColors, TileHandler::handleTile, class TileGenerator, class dbBlock;, describe, extend, populateDisplayControls …
-- `cc020bb0e4` web: fix dup msg id — TileGenerator::renderImageBuffer
-- `769bca480c` Update src/web/docs/server-api.md
-- `0dfc071f05` Update src/web/docs/server-api.md
-- `e3b8738337` web: fix the heat map layer and cache the default overlay colors — TEST_F, TileGenerator::dropOverlayCachesIfStale, TileGenerator::renderImageBuffer, TileHandler::handleTile, class TileGenerator, describe, extend, populateDisplayControls, syncHierarchyOverlay
-- `3f196bdecf` web: batch schematic label body measurements — describe
-- `b731b383f2` web: batch schematic label candidate measurements — describe
-- `5615270be3` web: default timing node instance names — struct TimingNode
-- `4f70bb1a72` web: require an access token to use the viewer — DetectSession::DetectSession, DetectSession::on_read, HttpSession::on_read, Listener::Listener, Listener::on_accept, TEST, TEST_F, WebServer::serve, assetPathFromTarget, browserHostForBind, browserLaunchFromString, browserSkipReasonText …
-- `648e37610c` web: say up front that nobody types the access token
-- `439215bb63` web: fix review issues in schematic timing view — SelectHandler::handleSchematicCone, SelectHandler::handleSchematicFull, SelectHandler::handleSchematicInspect, SelectHandler::handleSchematicPath, TEST_F, TimingHandler::handleTimingHighlight, TimingReport::expandPath, addRegisterOutputs, buildSchematicNetlist, classifyGate, clearSelectionHighlights, createWidget …
-- `f388723101` web: theme the dark schematic instead of inverting it — describe
-- `9ae0ff4995` web: match timing highlights by pin and ignore overlapping Back — TEST_F, TimingHandler::handleTimingHighlight, TimingHandler::handleTimingReport, describe
-- `f44c47297a` web: regenerate the dist bundle
-- `a66ab524a6` odb: fire callbacks for dbGroup edits — Search::clearInsts, TEST_F, TileGenerator::renderTileBuffer, class Search : public odb::dbBlockCallBackObj
-- `d50f5a7f80` web: show bump footprints and logical inter-die links in 3D — SelectHandler::handleGet3DData, SelectHandler::handleSchematicFull, describe, test_suite
-- `cb14951b3f` gui: give every build the gui:: commands — Gui::initCommon, Gui::timingPathsThrough, class Descriptor, class Dialogs, class GuiBackend, class Painter, proc save_image, proc web_load_chiplet_heatmap
-- `9cb2a3ce6a` test: export native technology metadata with the 3D browser fixtures — class Interconnect3DTest : public tst::Nangate45Fixture
-- `f54d81668a` web: report database units for hierarchical chiplets — class Interconnect3DTest : public tst::Nangate45Fixture, serializeTechResponse
-- `35100e3750` web: fix review follow-ups in the schematic timing view — DRCHandler::handleDRCHighlight, SelectHandler::handleContextAction, SelectHandler::handleFind, SelectHandler::handleInspect, SelectHandler::handleInspectBack, SelectHandler::handleSchematicCone, SelectHandler::handleSchematicInspect, SelectHandler::handleSchematicPath, SelectHandler::handleSelect, SelectHandler::handleSelectLayer, SelectHandler::handleSetProperty, SelectHandler::handleTriggerAction …
-- `e15a9ac8c9` web: take the token from web_server -token and keep it out of the log — SessionAuth::SessionAuth, TEST, TEST_F, WebServer::endStartupScripts, WebServer::serve, browserSkipReasonText, class ListenerFixture : public ::testing::Test, class SessionAuth, class WebServer, dispatch_request, handle_request, proc web_server …
-- `95dc15cc08` web: add grt heatmap — TEST_F, TileGenerator::drawRudyLayer, TileGenerator::pseudoLayerDefs, TileGenerator::saveImageLayerOrder, class SaveImageTest : public tst::Nangate45Fixture, class TileGenerator, struct TileVisibility
-- `47c1f3ba51` clang-format — class TestRoutingCongestionHeatMap : public web::HeatMapData
-- `b2d4d4c992` address reviewer feedback — TEST_F
+### (top) (222)
+- `86dfa64051` web: a script view for gui:: commands with no Qt window — regression_test
+- `77a3aa995e` test: accept one antenna error on ibex_sky130hs
+- `af4cfbab2d` statetable H/L rows, capture-register VT swap, clock load-slew limits
+- `f76bef9c40` Prefetch sv-elab changes via git — bazel_dep
+- `b14893bbff` Update MODULE.bazel.lock
+- `33c418f4e9` web: move four script view messages off master's WEB-128..131 — ScriptView::check, ScriptView::frame, ScriptView::setDisplayControlColor, TEST_F
+- `dabe7821aa` rsz: Skip buffer moves that report no inserted buffers — MoveCommitter::recordAcceptedResult
+- `1199aa6981` rsz: Refresh goldens after the master merge — hi_fanout
+- `ae0069bb72` gpl: rename VirtualNet to VirtualClockLeafNet — NesterovBaseCommon::getWireLengthGradientWA, NesterovBaseCommon::updateVirtualNetForceWA, NesterovBaseCommon::updateWireLengthForceWA_native, NesterovPlace::doNesterovPlace, NesterovPlace::runPowerDriven, NesterovPlace::runTimingDriven, PowerBase::inDbITermDestroy, PowerBase::updateClockLeafNets, TEST_F, class NesterovBaseCommon, waAxisGradients
+- `203a84a9fe` gpl: document that clock leaf nets follow timing-driven iterations
+- `efcb663f2f` rsz: fix clang-tidy findings on changed lines — RepairDesign::repairDriverSlew, SetupCritVtSwapPolicy::captureSetupGain, collectFaninSideLoads, expandStateRow, number
+- `51fa4e7de7` rsz: Preserve constrained clock inverter boundaries — Resizer::cloneClkInverter, Resizer::findClkInverters, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `a501e0f0d1` rsz: Refresh VT library data after buffer filter changes — Resizer::delayEstimatorNames, Resizer::findBuffers, Resizer::getBufferList, Resizer::resetDontUse, Resizer::setDontUse, class Resizer : public sta::dbStaState, public sta::dbNetwor, getCommonLength
+- `68ce61af27` rsz: Reuse buffer removal SDC guard for clock inverters — Resizer::canRemoveBuffer, Resizer::cloneClkInverter, Resizer::findClkInverters, Resizer::removeBufferKeepsOutputNet, bufferRemovalKeepsOutputNet, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `ceae4c3b68` drt: extract access point translation — FlexPA::genAllAccessPoints, FlexPA::revertAccessPoints
+- `ecbdd4b9de` drt: score via enclosure on the access point layer — FlexPA::viaMaxExt, class FlexPA
+- `783a3a262d` cts: connect every sink when two share a location — HTreeBuilder::computeBranchingPoints, HTreeBuilder::createClockSubNets, HTreeBuilder::initSinkRegion, HTreeBuilder::initTopLevelSinks, HTreeBuilder::legalizeOneBuffer, HTreeBuilder::plotHTree, HTreeBuilder::preSinkClustering, class HTreeBuilder : public TreeBuilder
+- `0438fc3e11` cts: a location with no sink is an error, not an empty vector's front — HTreeBuilder::initSecondLevelSinks, HTreeBuilder::plotHTree
+- `a4551a546f` rsz: Clarify SDC removal guard name — Resizer::canRemoveBuffer, Resizer::cloneClkInverter, Resizer::removeBufferKeepsOutputNet, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `4da253329f` bazel: share module Tcl documentation checks — exports_files, filegroup, py_library, py_test, test_command_counts_match
+- `31b0e3dfab` Delete openroad/ant/test/ant_man_tcl_check.py
+- `a4f0e03850` Delete openroad/cts/test/cts_man_tcl_check.py
+- `ea6ff98fcc` Delete openroad/dft/test/dft_man_tcl_check.py
+- `fc6b07285e` Delete openroad/dpl/test/dpl_man_tcl_check.py
+- `be908f72e8` Delete openroad/drt/test/drt_man_tcl_check.py
+- `2f9ab2d2e6` Delete openroad/fin/test/fin_man_tcl_check.py
+- `0f6e498fac` Delete openroad/fsv/test/fsv_man_tcl_check.py
+- `ca3b76e76f` Delete openroad/gpl/test/gpl_man_tcl_check.py
+- `7776518764` Delete openroad/grt/test/grt_man_tcl_check.py
+- `e2337e269f` Delete openroad/gui/test/gui_man_tcl_check.py
+- `f2c55dd2a9` Delete openroad/ifp/test/ifp_man_tcl_check.py
+- `2e9c892833` Delete openroad/mpl/test/mpl_man_tcl_check.py
+- `bf475c3ed3` Delete openroad/odb/test/odb_man_tcl_check.py
+- `6f9975f243` Delete openroad/pad/test/pad_man_tcl_check.py
+- `601acc7f8c` Delete openroad/par/test/par_man_tcl_check.py
+- `3f2fd4065e` Delete openroad/pdn/test/pdn_man_tcl_check.py
+- `2d045a5144` Delete openroad/ppl/test/ppl_man_tcl_check.py
+- `0364ac60ec` Delete openroad/psm/test/psm_man_tcl_check.py
+- `b2eb9e2ffd` Delete openroad/rcx/test/rcx_man_tcl_check.py
+- `47ae6906bb` Delete openroad/rmp/test/rmp_man_tcl_check.py
+- `0407e169b9` Delete openroad/rsz/test/rsz_man_tcl_check.py
+- `9635d7fa2b` Delete openroad/stt/test/stt_man_tcl_check.py
+- `151a4da160` Delete openroad/tap/test/tap_man_tcl_check.py
+- `feca57aae1` Delete openroad/upf/test/upf_man_tcl_check.py
+- `26c7d1c50c` Delete openroad/utl/test/utl_man_tcl_check.py
+- `add7db750f` Delete openroad/wmk/test/wmk_man_tcl_check.py
+- `fea4e49812` mpl: update SA penalties tests — TEST_F
+- `9ed1f18761` rsz: Reset VT library data on dont_use changes — Resizer::delayEstimatorNames, Resizer::findBuffers, Resizer::getBufferList, Resizer::resetDontUse, Resizer::setDontUse, class Resizer : public sta::dbStaState, public sta::dbNetwor, getCommonLength
+- `c5b3db8067` rsz: Leave cells without implant layers out of VT categories — Resizer::cellVTType, Resizer::getBufferList, Resizer::getVTEquivCells, TEST_F
+- `6bfacbfdfb` rsz: Add trailing commas to unclassified VTCategory initializers — Resizer::cellVTType
+- `e1a83b42b7` rsz: Block removal of every BufferMove-inserted buffer — BufferCandidate::apply, MoveCommitter::hasBlockingBufferRemovalMove, MoveCommitter::init, MoveCommitter::recordAcceptedResult, TEST_F, class MoveCommitter, class TestMoveGenerator : public MoveGenerator, hi_fanout, struct Estimate
+- `680d690963` cts: predict the leaf nets of clock gate sinks — TEST_F, TritonCTS::addBuilder, TritonCTS::boundingBox, TritonCTS::isClockGateSink, TritonCTS::predictSinkClusters, TritonCTS::splitClockGateToClusters, TritonCTS::splitClockGatesToClusters, class TritonCTS
+- `79706e9587` gpl: weigh only the power of a clock gate sink's leaf net — PowerBase::updateClockLeafNets
+- `acbc11da39` test: preserve PYTHONPATH in documentation checks — setUp
+- `e250833b3a` ifp: align symmetric multi-height site rows by power rail phase — InitFloorplan::addUsedSites, InitFloorplan::makePolygonRowsScanline, InitFloorplan::makeUniformRows, InitFloorplan::makeUniformRowsPolygon, class InitFloorplan, filegroup, validateCoreSpacing
+- `7c3433b8b5` grt: release a route's unmerged segments after merging them — GlobalRouter::mergeSegments
+- `eb753f55e7` dbSta: link_hier_module adds a module to a loaded hierarchical design — OpenRoad::linkDesign, Verilog2db::processUnusedCells, class OpenRoad, class Verilog2db, dbLinkDesign, filegroup, link_design_db_cmd, proc link_design
+- `3e21775866` rsz: repair_timing -path_group takes a group the SDC defines — PathGroupFilter::PathGroupFilter, PathGroupFilter::endpointInGroup, PathGroupFilter::groupEndpointSlacks, PathGroupFilter::worstGroupEnd, class PathGroupFilter, findPathGroupType, groupEndpointKind, groupStartpointKind, resolvePathGroupName, staPathGroupName
+- `9c31645d54` dbSta: link_hier_module's messages take ids nothing else uses — OpenRoad::linkModule, Verilog2db::linkModule
+- `e12446c4eb` rsz: include sta/StringUtil.hh for sta::StringSeq
+- `3e00562b94` fix(web): size detached tables from their own font size — textColumnWidths
+- `bfa31cc823` fix(web): use only a px inline font size for detached tables — textColumnWidths
+- `1df36bc6d5` gpl, ppl: rename set/reset/report_place_config to *_placer_config — IOPlacer::getSettings, Replace::checkPlaceIosSupported, TEST_F, class PlaceIos : public tst::Fixture, class SlotGrid : public tst::Fixture, proc estimate_target_density, proc global_placement, proc place_config_block, proc place_pins, proc report_place_config, proc reset_place_config, proc set_place_config …
+- `07789f7ac7` dpl: max cap for reporting failed instances — Opendp::detailedPlacement
+- `68f409b6ff` ord: free the Verilog network's instance tree after link_design — OpenRoad::linkDesign
+- `1bc0c4bf1f` grt: keep covered ports on their pin's position after guide reload — GlobalRouter::ensurePinsPositions, GlobalRouter::findPins, GlobalRouter::updateUncoveredPinsPositions, Net::destroyBTermPin, class Net
+- `4e8f268645` grt: count tied edges when picking a pin's connection layer — Pin::determineEdge
+- `c184b0b12d` odb: remove ODB-1222 voltage spacing warning — TEST_F, class lefTechLayerVoltageSpacing, class lefinReader, lefinReader::init, lefinReader::layer, lefinReader::lefinReader, lefinReader::readLefInner, parseRule
+- `628e79779f` rsz: Roll back failed move when RecoverPower hits failure threshold — RecoverPower::recoverPower, TEST_F
+- `2692de8b3f` gpl: Fix for InitialPlace when using -place_ios — InitialPlace::createSparseMatrix, InitialPlace::doBicgstabPlace, TEST_F, cpuSparseSolve
+- `bb0ffac698` dft, gpl: keep SDC constraints when scan_replace and cluster_flops replace flops — MBFF::ModifyPinConnections, ReplaceCell, ScanReplace::rollbackScanReplace, ScanReplace::scanReplace, class MBFF, class dbSta : public Sta, public odb::dbDatabaseObserver, dbSta::copyUserActivity, filegroup
+- `750341fbc6` rsz: Clarify VT category count comments — class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `573eee411d` grt: test pads on every edge and CUGR guide restore
+- `4982f3432c` rework InitialPlace solver to avoid singular matrix — HPWL, struct ResidualError
+- `4e2e36a127` clang-tidy — cpuSparseSolve, solveAxis
+- `5d2a257fd5` rsz: Refresh goldens after the second master merge
+- `3aa1b2b2de` rsz: Return rebuffered buffers through an out-parameter — BufferCandidate::BufferCandidate, BufferCandidate::apply, Rebuffer::applyRebufferTreePlan, Rebuffer::exportBufferTree, Rebuffer::rebufferPin, TEST_F, class Rebuffer : public sta::dbStaState
+- `82b4d65412` rsz: CRIT_VT_SWAP under an SDC path group swaps only the group's paths — SetupCritVtSwapPolicy::swapVTCritCells, SetupCritVtSwapPolicy::traverseFaninCone, class PathGroupFilter, class SetupCritVtSwapPolicy : public SetupLegacyBase, group, proc group_violations
+- `c27ce6ef00` Use fully qualified include path to zlib.h
+- `1fba2ab897` dpl: fix clang-tidy
+- `4bccf406eb` gpl: change hilotype and matrix init — InitialPlace::createSparseMatrix, solveAxis
+- `6b202bf5e7` rsz: return register-output reject as an enum, not a string — SequentialTimingEstimator::prepare, TEST_F, isRegisterCell, registerOutputRejectReason, statetableIsEdgeTriggered, struct Target;
+- `97499b522a` fsv: fix the sign of sky130.itf's resistive etch — TEST, namespace pex
+- `3337edf0ea` gpl: spread movable cells that start at the same location — NesterovBase::updateDensityFieldBin, NesterovPlace::init, TEST_F, class NesterovBase
+- `3e54bc758c` bazel: migrate pex and normalize wmk man_tcl_check_test — filegroup
+- `81919c20e6` gpl: spread only stacked cells with identical pins — NesterovBase::spreadStackedGCells, NesterovBase::updateDensityFieldBin, class NesterovBase
+- `29b66277b0` gpl: keep the stack-spread clamp bounds ordered — NesterovBase::spreadStackedGCells
+- `d63f311de6` gpl: ignore single-pin nets when spreading stacked cells — NesterovBase::spreadStackedGCells, NesterovBase::updateDensityFieldBin, TEST_F, class NesterovBase
+- `f270037059` gpl: write placed cells back at the center gpl placed them — HPWL, Instance::copyDbLocation, Instance::dbSetPlacementStatus, NesterovBaseCommon::updateDbGCells, TEST_F, class Instance
+- `2dfe9a69d2` grt: error on -end_incremental without -start_incremental — GlobalRouter::startIncremental
+- `f048711246` dft: move disables on renamed ports in scan_replace — ConnectPinsToNets, ReplaceCell
+- `466cd81f6d` rsz: report an unknown repair_timing -sequence move as an error — repair_setup
+- `37eb561714` ci: drop the BAZEL_CACHE_PASSWORD fallback from Bazel workflows
+- `5e85c657b2` ci: run C++ formatting through the Bazel lint targets
+- `1a26950ad5` odb: run the code generator through Bazel — _merge_files, blocks, main, preprocess_klass
+- `0161fed582` ci: say when the Bazel workflows get the cache login
+- `e10c9cd28f` ci: limit the clang-tidy fork note to the public repo
+- `6939f02b66` docs(ci): describe the Bazel C++ formatting check
+- `c9db9ad8d3` odb: pin Jinja2 for the Bazel generator
+- `bb751a8e7a` grt: replace CUGR res-aware routing with a criticality-weighted delay cost — CUGR::computeNdrCosts, CUGR::demoteNonCriticalNets, CUGR::getNetRoute, CUGR::getNetSlack, CUGR::init, CUGR::mazeRoute, CUGR::patternRoute, CUGR::patternRouteResAware, CUGR::route, CUGR::sortRerouteIndices, Design::setUnitCosts, EstimateParasitics::layerRC …
+- `bebba74019` grt: rename CUGR stage 2 debug hooks for the critical-net re-route — CUGR::debugStageEnabled, CUGR::patternRouteCritical, namespace grt, proc global_route_debug, set_global_route_debug_cmd, toString
+- `1405d63673` grt: clear CUGR criticalities when timing-driven routing is off — CUGR::route
+- `fff3d439e3` grt: make CUGR timing driven whenever timing is available — CUGR::initLayerRC, CUGR::mazeRoute, CUGR::patternRoute, CUGR::patternRouteWithDetours, CUGR::refreshParasiticsForDebug, CUGR::reportDebugNetSlack, CUGR::route, CUGR::updateCriticalNets, GlobalRouter::configFastRoute, GlobalRouter::initCUGR, GlobalRouter::setMaxLayerForClock, class CUGR …
+- `bcc575f2bd` grt: keep a track of headroom for CUGR's delay benefit — CUGR::initLayerRC, CUGR::patternRouteCritical, CUGR::route, CUGR::updateNetSlacks, GlobalRouter::setCUGRViaDemand, GridGraph::getWireDelayCost, class GridGraph
+- `ad5c45143b` cut: Filter-out vertices on endpoint cells from cut_vertices — GetConstantVertexIfExists, LogicExtractorFactory::AddMissingVertices, LogicExtractorFactory::BuildLogicCut, LogicExtractorFactory::FilterUndrivenOutputs, LogicExtractorFactory::GetCutInstances, LogicExtractorFactory::GetCutVertices, LogicExtractorFactory::GetPrimaryOutputs, class LogicExtractorFactory
+- `98ed3a7d13` cut: Update combinational endpoint test after change in related logic — TEST_F
+- `51c97b0efa` cut: Make FilterVerticesOnEndpointCells' arg const ref — LogicExtractorFactory::FilterUndrivenOutputs, class LogicExtractorFactory
+- `9d39544a3e` syn: Test building with sv-elab head — bazel_dep
+- `eb704523d1` test: avoid GNU-only sed -i in regression_test.sh
+- `7445bc6396` rsz: add blocked area to PlacementDensityGrid — PlacementDensityGrid::addBox, PlacementDensityGrid::build, PlacementDensityGrid::getDensity, PlacementDensityGrid::recordFor, PlacementDensityGrid::updateInst, Region, Resizer::reportPlacementDensity, TEST_F, class PlacementDensityGrid : public odb::dbBlockCallBackObj, class PlacementDensityGridTest : public tst::DbFixture, class Resizer : public sta::dbStaState, public sta::dbNetwor, struct PlacementDensity
+- `a4362de3ae` rsz: report an unknown -sequence move from parseMoveSequence() — Resizer::moveTypeFromString, Resizer::setDebugGraphics, class Resizer : public sta::dbStaState, public sta::dbNetwor, repair_setup
+- `406cc9a0cb` rsz: let callers release the placement density grid — Region, Resizer::maxArea, Resizer::reportPlacementDensity, TEST_F, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `51d7719633` rsz: make placement density queries const and add a point query — PlacementDensityGrid::binsCovering, PlacementDensityGrid::build, Resizer::makePlacementDensityGrid, Resizer::reportPlacementDensity, TEST_F, class PlacementDensityGrid : public odb::dbBlockCallBackObj, class PlacementDensityGridTest : public tst::DbFixture, class Resizer : public sta::dbStaState, public sta::dbNetwor, class dbPlacementStatus;, lineAtOrBelow, struct PlacementDensity
+- `6fb4b7d9e1` rsz: handle missing routing layers and edge cases in density grid — PlacementDensityGrid::PlacementDensityGrid, PlacementDensityGrid::cellHolding, Resizer::maxArea, Resizer::reportPlacementDensity, TEST_F, class PlacementDensityGrid : public odb::dbBlockCallBackObj, class Resizer : public sta::dbStaState, public sta::dbNetwor, struct PlacementDensity
+- `d424bdf7f0` rsz: warn that repair_timing -libraries is deprecated — proc repair_timing
+- `c5e96a5ec8` grt: price CUGR's delay cost per edge that lacks headroom — GridGraph::getWireDelayCost, class GridGraph
+- `ac4314ccbd` grt: keep a CUGR net's criticality when incremental routing rebuilds it — CUGR::restoreNetRoute, CUGR::updateNet
+- `302c749f04` update latest sta master
+- `ed8dd24148` regolden regressions
+- `2dbc567e5c` odb: fix LEF58_ENCLOSURE PARALLEL rule parsing — TEST_F, lefTechLayerCutEnclosureRuleParser::parseSubRule
+- `d6e3b041d6` test: update after gpl change to intial placement
+- `a6c390dec1` rsz: address PR review (preamble, dead code, comments, goldens) — D, RepairDesign::repairDriverSlew, SetupParallelEvalPolicy::start, TEST_F, class Resizer : public sta::dbStaState, public sta::dbNetwor, class SetupCritVtSwapPolicy : public SetupLegacyBase, class SetupHoldCheckCollector : public sta::PathEndVisitor, class TestResizerMtStatetable : public TestResizerMtSequenti, isRegisterOutput, registerOutputRejectName
+- `74b9b9a4a4` gpl: name dbLocationAt's parameters for the center they take — Instance::copyDbLocation, class Instance
+- `f1b9a83ce6` odb: emit named casts from the code generator — _dbAccessPoint::setMPin, _dbAlignmentMarkerRule::collectMemInfo, _dbBusPort::~_dbBusPort, _dbCellEdgeSpacing::collectMemInfo, _dbChip::_dbChip, _dbChip::collectMemInfo, _dbChip::~_dbChip, _dbChipCapNode::collectMemInfo, _dbChipConn::collectMemInfo, _dbChipInst::collectMemInfo, _dbChipNet::collectMemInfo, _dbChipPath::collectMemInfo …
+- `2e2b32ad58` odb: set IMPLANT minWidth from WIDTH — TEST_F, filegroup, lefinReader::layer
+- `a20af69524` odb: parse LEF58_MINSTEP on IMPLANT layers — TEST_F, class lefTechLayerCutClassParser, class lefTechLayerMinStepParser, lefinReader::layer
+- `cf67dedc91` odb: extend LEF58_CORNERSPACING for IMPLANT layers — TEST_F, class dbTechLayerCornerSpacingRule : public dbObject, dbTechLayerCornerSpacingRule::isCornerToCorner, lefTechLayerCornerSpacingParser::parse, lefinReader::layer, parse, processRules, struct dbTechLayerCornerSpacingRuleFlags
+- `42d2213dba` odb: extend LEF58_MAXSPACING for IMPLANT layers — MaxSpacingParser::parse, TEST_F, WRAP_DB_CONTAINER, class MaxSpacingParser, class MinWidthParser, class _dbTechLayerMaxSpacingRule : public _dbObject, class dbTechLayerMaxSpacingRule : public dbObject, dbTechLayerMaxSpacingRule::getMaxSpacing, lefinReader::layer, namespace odb
+- `548c169f8e` odb: add LEF58_MINENCLOSEDAREA parser for IMPLANT layers — TEST_F, class dbTechMinEncRule : public dbObject, dbTechMinEncRule::create, dbdistSetter, lefinReader::layer, lefout::writeLayer
+- `31ad4eddb3` odb: add deferred layer-reference resolver to lefin — class lefTechLayerMinEnclosedAreaParser, class lefinReader, lefinReader::init, lefinReader::readLefInner
+- `74b1c4123c` odb: add LEF58_WIDTH implant rule and parser — TEST_F, WRAP_DB_CONTAINER, _dbTechLayer::_dbTechLayer, _dbTechLayer::collectMemInfo, _dbTechLayer::getObjectTable, _dbTechLayer::~_dbTechLayer, class _dbTechLayer : public _dbObject, class _dbTechLayerKeepOutZoneRule;, class dbTechLayer : public dbObject, class dbTechLayerCutSpacingTableOrthRule;, class dbTechLayerForbiddenSpacingRule : public dbObject, class lefTechLayerMinEnclosedAreaParser …
+- `ac32e7d2f2` odb: add LEF58_SPACING implant rule and parser — TEST_F, WRAP_DB_CONTAINER, _dbTechLayer::_dbTechLayer, _dbTechLayer::collectMemInfo, _dbTechLayer::getObjectTable, _dbTechLayer::~_dbTechLayer, class _dbTechLayer : public _dbObject, class _dbTechLayerWrongDirSpacingRule;, class dbTechLayer : public dbObject, class dbTechLayerCutSpacingTableOrthRule;, class dbTechLayerForbiddenSpacingRule : public dbObject, class lefTechLayerImplantWidthParser …
+- `2e4c4a62d1` odb: add LEF58_COREEDGELENGTH rule and parser — TEST_F, WRAP_DB_CONTAINER, _dbTechLayer::_dbTechLayer, _dbTechLayer::collectMemInfo, _dbTechLayer::getObjectTable, _dbTechLayer::~_dbTechLayer, class _dbTechLayer : public _dbObject, class _dbTechLayerTwoWiresForbiddenSpcRule;, class dbScanPin;, class dbTechLayer : public dbObject, class dbTechLayerArraySpacingRule : public dbObject, class lefTechLayerImplantSpacingParser …
+- `2c6b177805` test: raise gcd_sky130hd slew and ibex_sky130hd skew limits after merge
+- `e34c4f3270` grt: add -congestion_only to global_route for fast 2D congestion estimation — FastRouteCore::getCongestionGrid, FastRouteCore::init3DEdges, FastRouteCore::run, GlobalRouter::configFastRoute, GlobalRouter::findRouting, GlobalRouter::finishGlobalRouting, GlobalRouter::globalRoute, GlobalRouter::initFastRoute, GlobalRouter::reportCongestion, GlobalRouter::saveCongestion, class FastRouteCore, class GlobalRouter …
+- `77f61ae101` odb: stop the code generator when clang-format fails — _merge_files
+- `726ce11e70` est: invalidate parasitics on ECO routing guide restore — OdbCallBack::inDbInstSwapMasterAfter, TEST_F, class OdbCallBack : public odb::dbBlockCallBackObj
+- `bfee5259ae` grt: fail loudly on unwritable congestion report file and assert block_ — GlobalRouter::applyAdjustments, GlobalRouter::globalRoute, GlobalRouter::saveCongestion
+- `68380edac1` grt: track Graph2D used-grid bit on Edge, tile grid setup, skip unused 3D NDR caps — FastRouteCore::addAdjustment, FastRouteCore::getMazeRouteNetOrder, FastRouteCore::init3DEdges, FastRouteCore::initEdgesCapacityPerLayer, FastRouteCore::newrouteZ, FastRouteCore::routeMonotonic, GlobalRouter::adjustTransitionLayers, GlobalRouter::computeUserLayerAdjustments, GlobalRouter::getCongestionNets, GlobalRouter::initFastRoute, GlobalRouter::setCapacities, Graph2D::addCap3D …
+- `13424951f7` Get new sv-elab via BCR — bazel_dep
+- `f621bf987e` Re-lint bazelware — bazel_dep
+- `375be118bf` build(deps): bump the python group across 2 directories with 29 updates (#12430)
+- `740a20cd6c` grt: -congestion_only keeps NDR capacities and resets before routes reuse it — GlobalRouter::clear, GlobalRouter::globalRoute, GlobalRouter::haveDetailedRoutes, GlobalRouter::initFastRoute, GlobalRouter::readGuides, class GlobalRouter, regression_test
+- `f3ec193626` grt: -congestion_only applies to one global route — GlobalRouter::reportIncrementalCongestion, regression_test
+- `b3ec2b2103` grt: RUDY rebuilds the router after a -congestion_only pass — GlobalRouter::getGridTileSize, Rudy::Rudy, TEST_F, class GlobalRouter
+- `7622811a04` grt: a -congestion_only estimate that overflows is a warning — GlobalRouter::finishGlobalRouting
+- `22bdad9cad` grt: -congestion_only refuses incremental routing and -guide_file — proc global_route
+- `2cedda2f93` grt: -congestion_only conflicts are one message, GRT-0344 — proc global_route
+- `fd4edd34a4` drt: print block pins and every unreached pin in connectivity check — FlexDRConnectivityChecker::check, TEST
+- `0692140d38` removed strange assertion from test — TEST_F
+- `9a4226d162` clang-tidy appeasing — class frConnFig;
+- `d55ef21b59` grt: renumber CUGR's two new messages to avoid duplicate IDs — CUGR::initLayerRC, GlobalRouter::setCUGRViaDemand, proc global_route
+- `1f8ce77b27` grt: let a new net inherit CUGR criticality from the net it was split from — CUGR::debugStageEnabled, CUGR::restoreNetRoute, CUGR::updateNet, GridGraph::getWireDelayCost, class CUGR, namespace grt
+- `81bbb1e7d0` ppl: prevent crash when no slots exist on layer — IOPlacer::findSections, TEST_F
+- `068b010e87` test: update after gpl change to initial placement
+- `dccd05a851` build(deps): bump actions/setup-java
+- `6daa86e52a` ppl: add check to createSectionsPerConstraint also — IOPlacer::createSectionsPerConstraint
+- `46355193cf` rsz: Skip the buffer VT filter with a single identified VT — RepairHold::filterHoldBuffers, Resizer::findBuffers
+- `4fa9740c9b` rsz: Rebuild VT library data in the VT count accessors — Resizer::bufferDriveResistance, Resizer::canVtSwap, TEST_F, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `a324a50797` gpl: pass cts arg in known_answer_test after merge — TEST_F
+- `aaea3dea46` grt: skip redundant 3D maze routing for zero-overflow incremental GRT — FastRouteCore::mazeRouteMSMDOrder3D, FastRouteCore::setIncrementalGrt, TEST_F, class Maze3DTest : public tst::DbFixture, class Maze3DTestPeer
+- `fa557c5c22` grt, est: fix CUGR delay-cost loads on detours and per-scene RC fallback — EstimateParasitics::layerRC, PatternRoute::computeLoads, PatternRoute::run, class PatternRoute, class PatternRoutingNode : public PointT
+- `e985b5e3c2` grt: use designated initializers for routing intervals — FastRouteCore::estimateOneEdge, FastRouteCore::routeEdgeLFirstTime
+- `fe89925c20` rsz: return no placement density without routing tracks — Resizer::placementDensityGrid, TEST_F, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `33d5918f87` dpl: make the grid in legalCellPos when it has no pixels — Opendp::legalCellPos, TEST_F
+- `2ef9f80796` mpl: move common function to SACore — SACoreHardMacro::perturb, SACoreHardMacro::setWeights, SACoreSoftMacro::perturb, SACoreSoftMacro::resizeOneCluster, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, packFloorplan, reportLocations
+- `edc2dfd3a6` mpl: refactor calPenalty method — SACoreHardMacro::run, SACoreSoftMacro::isValid, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, getMacros
+- `1805b8bca3` mpl: refactor SA probabilities structs — HierRTLMP::calculateChildrenTilings, HierRTLMP::placeChildren, HierRTLMP::placeMacros, SACoreHardMacro::SACoreHardMacro, SACoreSoftMacro::SACoreSoftMacro, SimulatedAnnealingCore, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, namespace mpl, struct SASoftWeights
+- `55c764c5b6` mpl: refactor perturb() and action related code — SACoreHardMacro::run, SACoreSoftMacro::SACoreSoftMacro, SACoreSoftMacro::calExtraPenalties, SimulatedAnnealingCore, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, class TestSACorePenalties : public MplTest, packFloorplan, restoreState
+- `b5116e5669` mpl: refactor restoreState, remove ActionKind — SACoreSoftMacro::SACoreSoftMacro, SimulatedAnnealingCore, class SimulatedAnnealingCore, perturb, restoreState
+- `a6476999c6` mpl: remove unneeded logger set in SACoreSoft — SACoreSoftMacro::SACoreSoftMacro
+- `7e6e438aec` mpl: remove ununsed macro_id_ — SACoreSoftMacro::resizeOneCluster, class SimulatedAnnealingCore
+- `a0bab78b27` mpl: remove unneeded virtuals — class SimulatedAnnealingCore
+- `a4085f46a9` mpl: SAHyperparams struct — HierRTLMP::calculateChildrenTilings, HierRTLMP::placeChildren, HierRTLMP::placeMacros, SACoreHardMacro::SACoreHardMacro, SACoreSoftMacro::SACoreSoftMacro, SACoreSoftMacro::findFixedMacros, SimulatedAnnealingCore, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, class TestSACorePenalties : public MplTest, fastSA …
+- `596541f073` mpl: rename setWeights to setCoreWeights — HierRTLMP::placeMacros, SACoreHardMacro::run, TEST_F, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, namespace mpl
+- `23da5337ca` clang-tidy — SACoreSoftMacro::SACoreSoftMacro, class TestSACorePenalties : public MplTest
+- `8c3f19b1f9` clang-tidy — SimulatedAnnealingCore, class TestSACorePenalties : public MplTest
+- `5e760dc7ed` mpl: initialize generator_ using the initializer list — SimulatedAnnealingCore
+- `cc20f9cc40` dpl: remove Grid::pixelsReleased() — TEST_F, class Grid
+- `14c129dbeb` grt: gate CUGR timing on SDC clocks and use port drive and load — CUGR::setInitialNetSlacks, CUGR::updateCriticality, CUGR::upstreamCriticality, class CUGR, namespace grt
+- `dc107bd0bc` grt: include SdcClass.hh for sta::DriveCellSlews in CUGR
+- `87b420c60c` gpl: address review feedback on CG initial placement — InitialPlace::InitialPlace, InitialPlace::createSparseMatrix, Replace::doInitialPlace, TEST_F, class InitialPlace, solveAxis
+- `d2ab708bb0` rsz: compute repairNetWire split length in double without subtraction — RepairDesign::repairNetWire
+- `63e8cf9346` Add design-smells agent skill
+- `b3e138a8ba` design-smells: add five more smells — __init__, class_facts, intimacy, is_accessor, main, member_ref, method_facts, run
+- `00e15b183a` design-smells: fix a run-together paragraph in SKILL.md
+- `ddfb81b3a3` design-smells: fix review findings — body_statements, class Worker:, class_metrics, collect_sources, data_class, feature_envy, in_scope, intimacy, is_accessor, items, load_flags, loc …
+- `df182be9a8` rsz: -path_group docs and RSZ-0227 name SDC group_path groups — resolvePathGroupName
+- `0ff9001741` test: update after fix in gpl to properly write GPL instances position into ODB
+- `aa9268bbff` mpl: re-organizing SACore facing code — SACoreSoftMacro::attemptMacroClusterAlignment, SACoreSoftMacro::isValid, calAverage, getMacros, useBestResult
+- `0d0c194af2` mpl: rename SimulatedAnnealingCore.* files to SACore.*
+- `f9be144c0e` clang-tidy — SACoreSoftMacro::calNotchPenalty, calGuidancePenalty
+- `cab7a818a8` docs: explain regression tests and debugging workflows (#12463)
+- `cacc82abe1` mpl: add type_traits to SACoreReporting
+- `f8343317d8` ant: remove duplication found by the design-smells audit — AntennaChecker::Impl::calculateCAR, AntennaChecker::Impl::checkGates, AntennaChecker::Impl::checkRatioViolations, AntennaChecker::Impl::saveGates, WireBuilder::addWireTerms, WireBuilder::checkGuideBTermConnection, WireBuilder::makeNetWire, WireBuilder::makeWireFromGuides, WireBuilder::pinOverlapsGSegment, WireBuilder::~WireBuilder, class AntennaChecker::Impl, class WireBuilder …
+- `df15652282` cgt: refactor ClockGating::Impl::run and network builders — ClockGating::Impl::insertClockGate, ClockGating::Impl::isCorrectClockGate, ClockGating::Impl::makeTestNetwork, ClockGating::Impl::run, ClockGating::Impl::satTest, ClockGating::Impl::searchClockGates, ClockGating::Impl::simulationTest, InstanceBuilder::connectPort, NetworkBuilder::init, WrapUnique, class AbcLibraryFactory;, class ClockGating::Impl …
+- `7260f44dad` cgt: honor -dump_dir, deduplicate gate condition candidates, fix build timer — ClockGating::Impl::collectRegisters, ClockGating::Impl::makeTestNetwork, ClockGating::Impl::reuseAcceptedGate, ClockGating::Impl::run, ClockGating::setMaxCover, aes_cipher_top, class ClockGating::Impl, countdown, downstreamNets, getClockPin, upstreamNets
+- `7d02c805a4` ant: build guide wires without copying the block's net list — WireBuilder::WireBuilder, WireBuilder::makeNetWiresFromGuides, class WireBuilder
+- `9a3bd0480e` cgt: fix clang-tidy findings in ClockGating.cpp — Abc_NtkDupNetlist, AcceptedGates::add, ClockGating::Impl::exportToAbc, ClockGating::Impl::reportStats, downstreamNets, regDataFunctionToAbc, upstreamNets
+- `cab745b87f` cgt: make AcceptedGates::findSubset independent of condition order — AcceptedGates::findSubset
+- `cdd6ba4b96` cut: split long functions and hide file-local helpers — AbcLibraryFactory::CreateAbcInputPins, AbcLibraryFactory::CreateAbcOutputPins, AssertAbcNetworkHasNoZeroFanoutNodes, Blif::addReplaceableInstance, Blif::readBlif, Blif::writeBlif, CreateNets, DeleteExistingLogicCut, GetConstantVertexIfExists, GetLogicalParentInstance, LogicCut::InsertMappedAbcNetwork, LogicExtractorFactory::GetPrimaryInputs …
+- `60a51a44db` cut: report blif read errors instead of crashing or dropping drivers — AbcLibraryFactory::CreateAbcInputPins, AbcLibraryFactory::CreateAbcOutputPins, AbcLibraryFactory::CreateAbcTiming, Blif::insertGate, Blif::insertTieCell, class AbcLibraryFactory, constDriverValue
+- `a71a6e09b1` cut: fix clang-tidy warnings — AbcLibrary::InitializeConstGates, AbcLibrary::IsSupportedCell, AbcLibraryFactory::CreateAbcOutputPins, AbcNetlistBuilder::ConnectFanins, AbcNetlistBuilder::ConnectPinToDriver, AbcNetlistBuilder::CreateStandardCells, Blif::gateLine, Blif::getArrivalTime, DeleteExistingLogicCut, LogicExtractorFactory::AddMissingVertices, LogicExtractorFactory::FilterUndrivenOutputs, LogicExtractorFactory::GetPrimaryInputs …
+- `3aa1a88cdf` cut: error on failed instance creation; stop at first external load — Blif::classifyNet, Blif::insertTieCell, StaNetlistInserter::CreateInstances
+- `795dd6c387` odb: widen before subtracting in Point::manhattanDistance — Point::squaredDistance, TEST
+- `142ef6f0fb` dft: drop duplicate scan-enable connection on the first scan cell — ScanStitch::Stitch
+- `f15cfe1933` dft: refactor scan_opt helpers flagged as design smells — Dist, OptimizeScanWirelength, TEST, ThreeOptScanChain, TwoOptScanChain, chainLength, class EdgeSums, class UnplacedScanCellMock : public ScanCell, collectChainOrigins, computeMST, computeSumPairwise, edgeName …
+- `49ad491931` dft: fix clang-tidy findings in scan_opt refactor — keepShorterChains, poolCells
+- `32db0d3535` design-smells skill: run clang-tidy after applying refactorings
+- `f15e20311c` design-smells skill: skip clearing clang-tidy outputs before first build
+- `dc35279273` design-smells skill: show how to narrow clang-tidy findings to the diff
+- `f95e514d09` grt: skip only unconstrained non-clock nets in incremental 3D maze — FastRouteCore::mazeRouteMSMDOrder3D, FastRouteCore::setIncrementalGrt, TEST_F, class Maze3DTest : public tst::DbFixture, class Maze3DTestPeer, struct RoutedEdge
+- `c5e666a8df` grt: keep only the getUsageNDRAware split, assert its NDR-net contract — FastRouteCore::getMazeRouteNetOrder, Graph2D::getEdgeNDRDeficit, Graph2D::getNDRDeficit, Graph2D::updateEstUsageH, Graph2D::updateEstUsageV, Graph2D::updateUsageH, Graph2D::updateUsageV, class FastRouteCore, class Graph2D
+- `dffa1e137e` dpl: address design-smell findings — Detailed::improve, DetailedMgr::alignPos, DetailedMgr::checkEdgeSpacingInSegments, DetailedMgr::paintInGrid, DetailedOrient::orientMultiHeightCellForRow, DetailedOrient::orientSingleHeightCellForRow, FenceRegion::nearestRect, Grid::gridHeight, Grid::gridYToDbu, Master::getPinShapes, NegotiationLegalizer::addUsage, NegotiationLegalizer::buildSearchWindow …
+- `47b4b30aa5` dpl: remove NegotiationLegalizer friend of Opendp — FenceRegion::nearestRect, Grid::paintPixel, NegotiationLegalizer::addUsage, NegotiationLegalizer::collectIllegalCells, NegotiationLegalizer::commitNegotiationPosToDpl, NegotiationLegalizer::diamondRecovery, NegotiationLegalizer::eraseCellFromDplGrid, NegotiationLegalizer::findBestLocation, NegotiationLegalizer::initFromDb, NegotiationLegalizer::isCellLegal, NegotiationLegalizer::isValidRow, NegotiationLegalizer::negotiationCost …
+- `4f4d6bde86` odb: make read-only db.h methods const — GlobalRoutingDataSource::getReportableXYGrid, _dbBTerm::setMirroredConstraintRegion, _dbBlock::ComputeBBox, _dbBlock::collectMemInfo, _dbBlock::globalConnect, _dbBlockage::getBBox, _dbChip::getObjectTable, _dbChipRegion::getObjectTable, _dbDatabase::getObjectTable, _dbDft::getObjectTable, _dbFill::getTechLayer, _dbGCellGrid::getLayer …
+- `572da32547` odb: match parameter names between db.h and definitions — class dbTechViaGenerateRule : public dbObject, class dbTechViaRule : public dbObject, class dbWire : public dbObject, createTechVia, dbTechViaLayerRule::hasSpacing, dbWire::getCoord, dbWire::getPrevVia, dbWire::getSegment
+- `fb46ee06f0` odb: build track and GCell grids eagerly; drop marks in coupling queries — TEST_F, _dbGCellGrid::getLayer, _dbTrackGrid::_dbTrackGrid, class _dbGCellGrid : public _dbObject, class _dbTechLayer;, class _dbTrackGrid : public _dbObject, dbBlock::destroyParasitics, dbGCellGrid::addGridPatternX, dbGCellGrid::addGridPatternY, dbNet::getCouplingNets, dbTrackGrid::addGridPatternX, dbTrackGrid::addGridPatternY …
+- `c912de5610` odb: remove remaining unsafe writes from const getters — TEST_F, _dbBlock::ComputeBBox, _dbBlock::_dbBlock, _dbBlock::add_rect, _dbBlock::remove_rect, _dbBlock::~_dbBlock, _dbBusPort::collectMemInfo, _dbGCellGrid::get, _dbModule::~_dbModule, class _dbBlock : public _dbObject, class _dbBusPort : public _dbObject, class _dbGCellGrid : public _dbObject …
+- `f2f8d454ff` odb: record journal entries with one dbJournal::record call — _dbBTerm::connectModNet, _dbBTerm::connectNet, _dbBTerm::disconnectModNet, _dbBTerm::disconnectNet, class dbJournal, dbBTerm::create, dbBTerm::destroy, dbBlock::setCornerCount, dbBlock::writeDb, dbCCSeg::Link_cc_seg, dbCCSeg::addCapacitance, dbCCSeg::addCcCapacitance …
+- `9b510cbd59` odb: fix journal undo and redo for nets and parasitics — TEST_F, class JournalFixture : public SimpleDbFixture, class dbJournal, dbCCSeg::Link_cc_seg, dbCCSeg::addCcCapacitance, dbCCSeg::adjustCapacitance, dbCCSeg::create, dbCCSeg::setAllCcCap, dbCCSeg::swapCapnode, dbCCSeg::unLink_cc_seg, dbCapNode::addCapnCapacitance, dbCapNode::adjustCapacitance …
+- `cfca2b255f` odb: address review of the journal undo fixes — TEST_F, class dbJournal, class dbMaster;, dbCCSeg::addCcCapacitance, dbCCSeg::setAllCcCap, dbCCSeg::swapCapnode, dbCapNode::addCapnCapacitance, dbJournal::parasiticCornerCount, dbJournal::popObjectType, dbJournal::pushParam, dbJournal::redo_updateCCSegField, dbJournal::undo_updateBlockField …
 
-### rsz (37)
-- `fa4da7dab1` rsz: Tighten driver sizing checks in fullyRebuffer — Rebuffer::drvrPinTiming, Rebuffer::sizeDriverWithTree, Rebuffer::slackWithDriverCell, Rebuffer::upstreamSideLoadsOk, class Rebuffer : public sta::dbStaState, or_integration_tests, proc report_opt_config
-- `531f7a1a45` rsz: Check upstream stages and other inputs before a driver resize — Rebuffer::chooseTreeAndDriver, Rebuffer::prevStageDriveResistance, Rebuffer::slackWithDriverCell, Rebuffer::upstreamSideLoadsOk, class Rebuffer : public sta::dbStaState, or_integration_tests
-- `d2cf36aab9` rsz: Bound every other arc of a resized driver — Rebuffer::chooseTreeAndDriver, Rebuffer::otherInputsMeet, Rebuffer::prevStageDriveResistance, Rebuffer::slackWithDriverCell, Rebuffer::upstreamStagesOk, Resizer::closestDriver, Resizer::maxLoad, class Rebuffer : public sta::dbStaState, class Resizer : public sta::dbStaState, public sta::dbNetwor
-- `4b2738598d` rsz: Keep the driver-size checks inside the rebuffer model — Rebuffer::inputCapGrowth, Rebuffer::otherArcsMeet, Rebuffer::slackWithDriverCell
-- `da967cae63` rsz: Charge the slowest upstream driver on the timing-path input — Rebuffer::inputCapGrowth, Rebuffer::otherArcsMeet, Rebuffer::slackWithDriverCell, class Rebuffer : public sta::dbStaState
-- `2daf71b892` rsz: Use the path transition's upstream drive resistance — Rebuffer::drvrPinTiming, Rebuffer::inputCapGrowth, Rebuffer::otherArcsMeet, Rebuffer::slackWithDriverCell, Rebuffer::upstreamDelay, Rebuffer::upstreamStagesOk, class Rebuffer : public sta::dbStaState
-- `3bec6bfc79` rsz: Prefer the driving cell for a top-level input's resistance — Rebuffer::prevStageDriveResistance, proc add_sibling
-- `79f5aadd91` rsz: Memoize drive resistance and input cap growth in Rebuffer — Rebuffer::chooseTreeAndDriver, Rebuffer::init, Rebuffer::inputCapGrowth, Rebuffer::prevStageDriveResistance, Rebuffer::setPin, class Rebuffer : public sta::dbStaState
-- `c524fe2f35` rsz: Take equal-area driver swaps only on near-critical nets — Rebuffer::chooseTreeAndDriver, Rebuffer::sizeDriverWithTree, or_integration_tests
-- `ed54b2647f` rsz: Take equal-area driver swaps only on nets that miss timing — Rebuffer::chooseTreeAndDriver, Rebuffer::sizeDriverWithTree
-- `4599f8d93a` rsz: Rename Resizer::maxLoad to outputMaxCap — Rebuffer::slackWithDriverCell, Resizer::bufferSizeOutmatched, Resizer::closestDriver, class Resizer : public sta::dbStaState, public sta::dbNetwor
-- `8daab22b44` rsz: Reword the rebuffer lookup cache comments — Rebuffer::portDriveResistance, class Rebuffer : public sta::dbStaState
-- `ac73621257` rsz: Document the runtime cost of -rebuffer_size_driver
-- `58a4fda451` rsz: Use the scene's view of a driving cell in rebuffer upstream delay — Rebuffer::prevStageDriveResistance
-- `5805e1948d` rsz: Time each input once in otherArcsMeet and check slew first — Rebuffer::otherArcsMeet
-- `78385eda70` rsz: Bound the driver candidate scan with the exact tree area — Rebuffer::chooseTreeAndDriver
-- `c7a2bb89eb` rsz: Correct the driver resize fallback comment and an include — Rebuffer::sizeDriverWithTree
-- `08357fdcd5` test: Cover the sequential and multi-output guards of driver sizing
-- `76f37439ac` rsz: Check a driver candidate against its rebuffered output's limits — Rebuffer::otherArcsMeet, Rebuffer::slackWithDriverCell, Rebuffer::upstreamDelay, Resizer::outputMaxCap, class Rebuffer : public sta::dbStaState, class Resizer : public sta::dbStaState, public sta::dbNetwor, or_integration_tests
-- `28f09999ef` rsz: Skip arcs that STA does not time in otherArcsMeet — Rebuffer::otherArcsMeet
-- `953e442167` test: Isolate the driver candidate max capacitance check
-- `6c5a09fa25` rsz: Slew check every arc delay calculation times in otherArcsMeet — Rebuffer::otherArcsMeet
-- `dbeb471308` rsz: Say which output Resizer::outputMaxCap(cell) reports — class Resizer : public sta::dbStaState, public sta::dbNetwor
-- `91cab78b52` rsz: Declare otherArcsMeet's input record once — Rebuffer::otherArcsMeet
-- `a87ae0cc8a` rsz: Name the rebuffer lookup cache types — Rebuffer::inputCapGrowth, Rebuffer::portDriveResistance, class Rebuffer : public sta::dbStaState
-- `2cdcdfb326` rsz: Refine buffer-tree target load estimate — namespace
-- `1f1f7b2e6f` rsz: Cache Vt swap candidate cells — VtSwapMtGenerator::generate, VtSwapMtGenerator::isApplicable, class VtSwapMtGenerator : public MoveGenerator
-- `20519508c5` rsz: Cache size-down fanout cell ranking — SizeDownFanoutMtGenerator::prepareInputs, checkMaxSlewViolation, class SizeDownFanoutMtGenerator : public MoveGenerator, measureLoad, measureLoads, measureOutputs, namespace rsz
-- `8f67915cba` rsz: Reuse unbuffer slack calculations — Resizer::estimateInputSlewImpact, Resizer::estimateSlewsAfterBufferRemoval, Resizer::estimatedSlackOK, class Resizer : public sta::dbStaState, public sta::dbNetwor, isEligible, makePathDriverTarget, namespace rsz, passesCapGuard, passesSlackGuard, struct UnbufferSelectionContext
-- `c6d803072d` rsz: Reduce bottleneck refreshes before WNS tail — SetupParallelEvalPolicy::analyzeBottlenecks, struct BatchPriorityConfig
-- `676677ec3c` test: Update rebuffer delay estimate goldens
-- `00a664d3f7` rsz: Clarify setup move comments — Resizer::estimateInputSlewImpact, Resizer::estimatedUnbufferSlackOK, VtSwapMtGenerator::generate, VtSwapMtGenerator::isApplicable, checkMaxSlewViolation, class Resizer : public sta::dbStaState, public sta::dbNetwor, class SizeDownFanoutMtGenerator : public MoveGenerator, class VtSwapMtGenerator : public MoveGenerator, makePathDriverTarget, measureOutputs, passesCapGuard, rankSwappableCells …
-- `cda63c4d9e` test: Refresh parallel setup repair goldens
-- `57ab12ba18` rsz: Document buffer-tree calibration trade-off — namespace
-- `8c624da666` rsz: Avoid duplicate VT candidate cache lookup — VtSwapMtGenerator::isApplicable
-- `75339783ef` update failing rsz tests
-- `2e3307cd84` grt: restore second call to mazeRouteMSMDOrder3D()
+### rsz (26)
+- `0f3effe3ac` rsz: report BufferMove-inserted buffers as touched — BufferCandidate::apply, Rebuffer::exportBufferTree, Rebuffer::hasTopLevelOutputPort, TEST_F, class Rebuffer : public sta::dbStaState, class TestMoveGenerator : public MoveGenerator, hi_fanout
+- `6d892a6bf2` rsz: let buffer removal undo a driver's rebuffering once — BufferCandidate::apply, MoveCommitter::hasBlockingBufferRemovalMove, MoveCommitter::init, MoveCommitter::recordAcceptedResult, TEST_F, class MoveCommitter, class TestMoveGenerator : public MoveGenerator, hi_fanout, struct Estimate
+- `08ce52dde5` rsz: add PlacementDensityMap, an incrementally kept placement density — Resizer::maxArea, TEST_F, add_library, class Resizer : public sta::dbStaState, public sta::dbNetwor, gtest_discover_tests, test_suite
+- `e547a055fb` rsz: add report_placement_density — Resizer::placementDensity, class PlacementDensityMap : public odb::dbBlockCallBackObj, class Resizer : public sta::dbStaState, public sta::dbNetwor, design_area, or_integration_tests, proc report_design_area
+- `244672b33e` rsz: Clear the VT equivalent cache when dont_use changes — Resizer::resetDontUse, Resizer::setDontUse
+- `c963c02682` rsz: Let VT swap move dont_use VT cells to the usable VT — Resizer::getVTEquivCells, Resizer::vtCategoryCount, SetupParallelEvalPolicy::moveEnabled, SetupParallelEvalPolicy::selectMoveSequence, VtSwapGenerator::selectPathBestCell, VtSwapMtGenerator::isApplicable, class Resizer : public sta::dbStaState, public sta::dbNetwor, class SetupParallelEvalPolicy : public OptimizationPolicy
+- `447a57dda7` rsz: Gate VtSwapMt on the library VT count instead of an instance scan — Resizer::canVtSwap, Resizer::getBufferList, SetupParallelEvalPolicy::moveEnabled, SetupParallelEvalPolicy::selectMoveSequence, class Resizer : public sta::dbStaState, public sta::dbNetwor, class SetupParallelEvalPolicy : public OptimizationPolicy, struct LibraryAnalysisData
+- `41708be613` rsz: Cover LEGACY VT swap and stale VT data after dont_use changes — Resizer::findBuffers, Resizer::getVTEquivCells, SetupLegacyBase::initializeSetupServices
+- `1ce7f12ba1` rsz: honor clock slew limits in repair_design; recognize statetable registers — OptimizationPolicy::prepareSequentialEstimator, RepairDesign::checkSlew, RepairDesign::repairDriverSlew, Resizer::checkLoadSlews, SequentialTimingEstimator::prepare, applyFaninSideLoss, class RepairDesign : sta::dbStaState, collectFaninSideLoads, pvtValue, struct EstimatorContext, struct SideLoad
+- `f481a439bd` rsz: skip clock slew-domain lookup when no clock slew limit exists — RepairDesign::checkSlew, RepairDesign::repairDriverSlew, Resizer::checkLoadSlews, Resizer::maxInputSlew, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `29ca42b8f3` test: Update repair_setup_vt_swap_unset_dont_use golden log after master merge
+- `fe8530b208` rsz, dbSta: fix repair_clock_inverters crash on hierarchical netlists — Resizer::cloneClkInverter
+- `36436014eb` rsz: rename PlacementDensityMap to PlacementDensityGrid — PlacementDensityMap::addBox, PlacementDensityMap::binsCovering, PlacementDensityMap::build, PlacementDensityMap::getBinRect, PlacementDensityMap::getDensity, PlacementDensityMap::inDbInstPlacementStatusBefore, PlacementDensityMap::pickBinSize, PlacementDensityMap::recordFor, PlacementDensityMap::updateInst, Resizer::maxArea, Resizer::reportPlacementDensity, TEST_F …
+- `c3996ab60f` rsz: bin placement density by global routing gcells — PlacementDensityGrid::build, PlacementDensityGrid::getDensity, PlacementDensityGrid::inDbPostMoveInst, Resizer::placementDensity, Resizer::reportPlacementDensity, TEST_F, class PlacementDensityGrid : public odb::dbBlockCallBackObj, class PlacementDensityGridTest : public tst::DbFixture, class Resizer : public sta::dbStaState, public sta::dbNetwor, contributesToDensity, namespace rsz, struct PlacementDensity
+- `fbda896123` rsz: Preserve hierarchical clock connections when cloning inverters — Resizer::cloneClkInverter
+- `81dcde67ee` test: Cover clock inverter repair across sibling modules
+- `87c924ca0a` rsz: Guard clock cloning and reuse insertion for output ports — Resizer::cloneClkInverter, mid, top
+- `e17ea76401` rsz: Guard clock inverter cloning and normalize clone names — Resizer::cloneClkInverter
+- `b72407df4e` rsz: Warn when clock inverter repair skips a protected load — Resizer::cloneClkInverter
+- `56746de08b` rsz: Roll back failed clock inverter cloning — Resizer::cloneClkInverter, Resizer::repairClkInverters
+- `e1d15b001a` rsz: Revert clock inverter rollback guards — Resizer::cloneClkInverter, Resizer::repairClkInverters
+- `6ca11e34a9` rsz: Report clock inverter removal failure — Resizer::cloneClkInverter
+- `48b32218d8` rsz: Warn about changed hierarchical clock polarity — Resizer::cloneClkInverter, Resizer::findClkInverters, bufferRemovalKeepsOutputNet, class Resizer : public sta::dbStaState, public sta::dbNetwor
+- `af4cfbab2d` statetable H/L rows, capture-register VT swap, clock load-slew limits — BufferedNet::BufferedNet, RepairDesign::bufferInputMaxSlew, RepairDesign::repairDesign, RepairDesign::repairDriverSlew, RepairDesign::repairNet, Resizer::maxInputSlew, SetupCritVtSwapPolicy::getInstanceSlack, SetupCritVtSwapPolicy::swapVTCritCells, SetupCritVtSwapPolicy::traverseFaninCone, TEST_F, class RepairDesign : sta::dbStaState, class Resizer : public sta::dbStaState, public sta::dbNetwor …
+- `47b9f71712` rsz: classify register outputs by arcs; capture VT sweep for PARALLEL_EVAL — D, Optimizer::makePolicyForPhase, Optimizer::run, SequentialTimingEstimator::prepare, SetupCritVtSwapPolicy::captureSetupGain, SetupCritVtSwapPolicy::getInstanceSlack, SetupCritVtSwapPolicy::swapVTCritCells, TEST_F, appendImplicitCritVtSwapForLegacyPhases, class SetupHoldCheckCollector : public sta::PathEndVisitor, library, namespace …
+- `180a28992a` rsz: fix clang-tidy warnings in PlacementDensityGrid — PlacementDensityGrid::binsCovering, TEST_F
 
-### odb (16)
-- `f357f5dcab` dft: implement clustering algorithm for scan chain optimization — class dbScanList : public dbObject, dbScanList::add
-- `6395775d6a` odb: add dbDft::reset() to clear scan chain data — class dbDft : public dbObject, dbDft::getScanChains
-- `c9a8232766` odb: add dbTechLayerCutEnclosureTableDefRule schema — TEST_F, _dbTechLayer::_dbTechLayer, _dbTechLayer::collectMemInfo, _dbTechLayer::getObjectTable, _dbTechLayer::~_dbTechLayer, add_library, class _dbTechLayer : public _dbObject, class _dbTechLayerSpacingTablePrlRule;, class dbTechLayer : public dbObject, class dbTechLayerArraySpacingRule;, class dbTechLayerCutEnclosureRule : public dbObject, dbTechLayer::getTechLayerCutEnclosureRules …
-- `023dcb3266` odb: dropped minsum from lef58enclosuretable property — TEST_F, _dbTechLayerCutEnclosureTableDefRule::collectMemInfo, class _dbTechLayerCutEnclosureTableDefRule : public _dbObjec, class dbTechLayerCutEnclosureTableDefRule : public dbObject, dbTechLayerCutEnclosureTableDefRule::addWidthRow, dbTechLayerCutEnclosureTableDefRule::getDefaultRows
-- `54b7559fe5` odb: gate CutEnclosureTableDefRule deserialization on schema version
-- `0950866b65` odb: address review on dbTechLayerCutEnclosureTableDefRule — TEST_F, class dbTechLayerCutEnclosureTableDefRule : public dbObject, dbTechLayerCutEnclosureTableDefRule::destroy
-- `864e2de1c5` odb: store DefaultRow/WidthRow structs directly instead of tuples — _dbTechLayerCutEnclosureTableDefRule::_dbTechLayerCutEnclosureTableDefRule, class _dbTechLayerCutEnclosureTableDefRule : public _dbObjec, class dbTechLayerCutEnclosureRule : public dbObject, class dbTechLayerCutEnclosureTableDefRule : public dbObject, dbTechLayerCutEnclosureTableDefRule::addDefaultRow
-- `d9a2ef2451` odb: swig-wrap dbTechLayerCutEnclosureTableDefRule's dbSet — WRAP_DB_CONTAINER
-- `a66ab524a6` odb: fire callbacks for dbGroup edits — TEST_F, class CallBack : public dbBlockCallBackObj, class dbBlock;, class dbBlockCallBackObj, dbGroup::addGroup, dbGroup::addInst, dbGroup::addModInst, dbGroup::create, dbGroup::destroy, dbGroup::getRegion, dbGroup::removeGroup, dbGroup::removeInst …
-- `53ccd1f6cc` odb: regenerate design.odb fixture after schema merge
-- `3ef23d9659` odb: restore User Code markers dropped by an earlier regen
-- `7765275690` odb: validate above_below at runtime, not via assert — TEST_F, dbTechLayerCutEnclosureTableDefRule::destroy
-- `2294eb0fb4` odb: use an enum class for above_below instead of a validated int — TEST_F, class dbHierSearchDir, class dbTechLayerCutEnclosureTableDefRule : public dbObject, dbTechLayerCutEnclosureTableDefRule::destroy
-- `afca462a94` odb: drop redundant cut_class_valid from dbTechLayerCutEnclosureRule — TEST_F, class dbTechLayerCutEnclosureRule : public dbObject, dbTechLayerCutEnclosureRule::getNumCorners, lefTechLayerCutEnclosureRuleParser::setCutClass
-- `28a0bebb68` odb: add missing trailing newline to generated CutEnclosureTableDefRule files — dbTechLayerCutEnclosureTableDefRule::getWidthRows
-- `cf1c3b1c28` odb: ensure single binding point if a pin contain multiple wire segments — WireNormalizer::normalizeWireConnectivity, WireNormalizer::splitBySj, class WireNormalizer
+### ram (24)
+- `92994ab106` ram: integrate OpenSTA for timing and power reporting — RamGen::RamGen, class RamGen, class dbMaster;, proc generate_ram, set_behavioral_verilog_filename
+- `697e11f2d5` ram: add dependencies for Bazel checks
+- `0c86fe42f2` ram: fix buildifier formatting for BUILD file
+- `2e81f7160d` ram: update so report timing and power called automatically at end of generate, unconstrained worst slack and leakage power is reported — RamGen::generate, class RamGen, proc generate_ram, set_behavioral_verilog_filename
+- `6e58b6c088` ram: fix clang-format in ram.h — class RamGen
+- `14269c4758` ram: add includes for sta::StringSeq and sta::PathEndSeq to fix clang tidy error
+- `83440a4f80` ram: update golden .ok files to include timing and power report
+- `63c4cfb238` ram: update golden files and BUILD for all regression tests — filegroup
+- `025ef1297e` ram: use sta units for timing and power log output, update latch tcl to specify cell — RamGen::reportTimingAndPower
+- `7f6271e12e` ram: move reportTimingPower() to public method and add a tcl wrapper to call it at the end of generate_ram after filler insertion and routing — RamGen::generate, class RamGen, proc generate_ram, ram_routing
+- `28fbd8d4c3` ram: fix clang-format and tclfmt lint violations — RamGen::generate, class RamGen, proc generate_ram
+- `c121752782` ram: restrict timing report to functional real data endpoints like storage/latch D pins and primary Q outputs — RamGen::reportTimingAndPower
+- `af382e0daa` ram: add sta/SdcClass.hh include to fix clang tidy bazel
+- `07a3ee1dbb` ram: change reportTimingAndPower to include all non clock pins for analysis, run parasitic estimation before analysis — RamGen::reportTimingAndPower, proc generate_ram
+- `06eb442f5b` ram: restrict reportTimingAndPower to non-clock inputs to all outputs — RamGen::generate, RamGen::reportTimingAndPower, class RamGen
+- `ade7484337` ram: remove stray local test files and restore upstream test files — filegroup
+- `2bfbf560e8` ram: use critical path delay obtained from timing analysis as clock period for power report — RamGen::reportTimingAndPower, class RamGen, isClockPin, proc generate_ram, ram_routing
+- `05f18386ac` ram: add trailing newline to ram.tcl — proc generate_ram
+- `d71364383b` ram: update golden files after merging upstream master
+- `d812a15260` ram: include clock gate enables as timing endpoints, report power at max frequency and energy efficiency — RamGen::reportPower, RamGen::reportTiming, class RamGen, proc generate_ram, ram_report_timing
+- `1b80ac0582` ram: fix trailing whitespace in ram.tcl — proc generate_ram
+- `2fb642d40e` ram: update golden files after merging upstream master
+- `f8b7ba492e` ram: adapt timing report to per-port write enables — RamGen::reportTiming, RamGen::splitPeriphery, class RamGen
+- `5c75f65864` ram: include all setup endpoints in max path delay — RamGen::reportTiming
 
-### dft (15)
-- `b31e7cc1ff` dft: add scan pin location to scan cell class — OneBitScanCell::isPlaced, class OneBitScanCell : public ScanCell, class ScanCell
-- `29432e0625` dft: add scan optimization algorithm source files — Dft::scanArchitect, ScanCellMock::isPlaced, add_executable, class ScanCellMock : public ScanCell, endif, set, target_link_libraries, tcl_wrap_cc
-- `f357f5dcab` dft: implement clustering algorithm for scan chain optimization — Dft::scanArchitect, Dft::scanOpt, OptimizeScanWirelength, TEST, class Dft, proc report_dft_config, report_dft_config, tcl_wrap_cc
-- `d47a94535a` dft: refactor executeDftPlan to support scan_opt re-stitching — Dft::executeDftPlan, Dft::scanOpt, Dft::scanReplace, OptimizeScanWirelength, ThreeOptScanChain, add_executable, class Dft, collectChainOrigins, proc report_dft_config, report_dft_config, target_link_libraries
-- `6e984a2e77` dft: refactor architect reordering step — ScanArchitectHeuristic::architect, namespace, package
-- `66d7490b2a` dft: remove optimizer vertical weight — OptimizeScanWirelength, ThreeOptScanChain, TwoOptScanChain, WeightedDist, struct CandidateEdges
-- `18332c1d08` dft: remove optimizer vertical weight tests — TEST
-- `4923866d03` dft: add scan_opt regression/CI test — TEST, filegroup, or_integration_tests
-- `d7597ff53f` dft: revert changes in tests targetting the architect
-- `fb394a30d5` dft: rever scandef tests
-- `3cf9dd31ac` Update src/dft/src/optimizer/Opt.cpp — TwoOptScanChain
-- `10c5d639ed` Update src/dft/src/optimizer/Opt.cpp — ThreeOptScanChain
-- `75b822433c` Update src/dft/src/optimizer/Opt.cpp — ThreeOptScanChain
-- `5c2d13870f` dft: fix deque end() dereference in ScanStitch::Stitch — ScanStitch::Stitch
-- `d406e4eba6` dft: skip empty scan chains in ScanStitch::Stitch — ScanStitch::Stitch
+### web (21)
+- `92dad569ad` gui: give every build the gui:: commands — Gui::initCommon, Gui::timingPathsThrough, class GuiBackend, proc save_image, proc web_load_chiplet_heatmap
+- `86dfa64051` web: a script view for gui:: commands with no Qt window — Gui::clearRulers, Gui::hasUI, Gui::setResolution, Gui::unregisterHeatMap, Renderer::redraw, TEST, TileGenerator::renderOverlayPng, TileGenerator::saveImage, TileVisibility::flag, TileVisibility::isCategoryVisible, TileVisibility::isInstSelectable, TileVisibility::parseFromJson …
+- `879a69b762` web: save_image renders the script view — TEST_F, TileGenerator::computePinLabelMargin, TileGenerator::drawDebugOverlay, TileGenerator::renderImageBuffer, WebServer::gifAddFrame, WebServer::saveImage, class TileGenerator, filegroup, or_integration_tests, package, proc save_animated_gif, proc save_image …
+- `d8630d6ddb` web: script view fixes from review — DisplayControlTree::addDesignRows, ScriptView::setDisplayControlColor, TEST_F, class RendererControls
+- `82f48bbddd` web: warn when an image's options name renderer controls — ScriptView::frame, TEST_F
+- `bebb867eb4` web: move two script view messages off master's WEB-126/127 — ScriptView::check, ScriptView::set, TEST_F
+- `e9fd614481` web: launch the browser without a shell — Listener::Listener, Listener::do_accept, TEST, TEST_F, WebServer::serve, launchBrowser, launchesThroughBrowserEnv, localDisplaySocket, py_test, thisHostName
+- `6a6471acc0` web: a slack histogram bar drills down with the histogram's filters — TimingReport::getReport, class TimingReport, describe, requestedReport
+- `e847ced497` web: a report filtered on an unknown clock lists no paths — TEST_F, TimingReport::getReport, class TimingReportTest : public tst::Nangate45Fixture
+- `7fc81d38c5` web: document timing_report's path_groups and clock_name
+- `e9fae9d344` web: a slack on a histogram bar's edge belongs to one bar — TEST_F, TimingReport::getReport, TimingReport::getSlackHistogram, computeSlackBinEdges, struct SlackBinEdges
+- `cd47869fea` web: timing_report.cpp passes clang-tidy — binIntoEdges, computeSlackBinEdges
+- `56cf4070a2` web: test timing_report's path group filter with a group_path — TEST_F, class TimingReportTest : public tst::Nangate45Fixture, namespace
+- `2dd321d41d` web: a clock filter with no path group lists the clock's default group — TEST_F, TimingReport::expandPath, TimingReport::getReport
+- `bb6dfeb452` web: a histogram filtered on an unknown clock counts no endpoints — TEST_F, TimingReport::getReport, collectFilteredSlacks, filterGroupNames
+- `6adfc97582` web: a clock filter caps that clock's paths at max_paths — TEST_F, TimingReport::getReport
+- `cca8512ee5` web: read path_groups with jsonOr in both timing handlers — TimingHandler::handleSlackHistogram, requestedReport
+- `b836102888` web: a slack bar drills down with the filters it was drawn with — describe
+- `e56d82689e` web: a drill-down row highlights its own path — createWidgetApp, describe, installCanvasStubs
+- `eeb5079b14` web: a trailing comma in SlackBinEdges' initializer — computeSlackBinEdges
+- `f148633285` web: a slack bar drills down into the endpoints its histogram counted — TEST_F, TimingHandler::handleSlackHistogram, TimingReport::expandPath, TimingReport::getReport, TimingReport::getSlackHistogram, class TimingReport, class TimingReportBinEdgeTest : public TimingReportTest, class TimingReportTest : public tst::Nangate45Fixture, class dbInst;, computeSlackBinEdges, describe, ensurePathGroups …
 
-### grt (14)
-- `c9a8232766` odb: add dbTechLayerCutEnclosureTableDefRule schema
-- `baed7deb32` grt: restart the first soft-NDR demotion from the initial routing — FastRouteCore::run, FastRouteCore::setSoftNDR, Graph2D::getCostNDRAware, TEST_F, class FastRouteCore
-- `527ad942c9` grt: shorten the soft-NDR restart comments — FastRouteCore::restoreInitialRoutes, FastRouteCore::run, FastRouteCore::saveInitialRoutes, class FastRouteCore
-- `5f764243a3` grt: replace the NDR overflow multiplier with NDR deficits — FastRouteCore::StNetOrder, FastRouteCore::computeCongestedNDRnets, FastRouteCore::getMazeRouteNetOrder, FastRouteCore::getOverflow2D, FastRouteCore::getOverflow2Dmaze, FastRouteCore::mazeRouteMSMDSequential, FastRouteCore::newRipupCheck, FastRouteCore::newRipupCongestedL, FastRouteCore::newrouteL, FastRouteCore::newrouteZ, FastRouteCore::newrouteZ_edge, FastRouteCore::routeMonotonic …
-- `8f0bcc61fc` grt: revert unnecessary gcd_grt_cugr.db regeneration
-- `01b0fe5704` grt: fix clearNDRnets order and edge capacity for a specific location — FastRouteCore::getUsageNDRAware, Graph2D::initNDRnets
-- `03a913a622` grt: update soft NDR goldens for per-edge NDR pricing — TEST_F
-- `74d34bd075` grt: fix stale NDR deficits and the 3D maze gate — FastRouteCore::getUsageNDRAware, FastRouteCore::run, FastRouteCore::scanOverflow2D, FastRouteCore::scanOverflow2Dmaze, Graph2D::getCostNDRAware, Graph2D::getNDRDeficitIfRouted, Graph2D::releaseNDRCapLayer, TEST_F, class FastRouteCore, class Graph2D, class OverflowTestPeer
-- `f0dcd2c370` grt: 3d fastroute data structure and optimizations — FastRouteCore::addNeighborPoints, FastRouteCore::initAuxVar, FastRouteCore::mazeRouteMSMDOrder3D, FastRouteCore::run, FastRouteCore::setGridsAndLayers, FastRouteCore::setupHeap3D, class FastRouteCore, right_index, struct parent3D
-- `2e3307cd84` grt: restore second call to mazeRouteMSMDOrder3D() — FastRouteCore::run
-- `301d8564f7` create MinHeap3D class to enable better iteration — FastRouteCore::addNeighborPoints, FastRouteCore::mazeRouteMSMDOrder3D, FastRouteCore::run, FastRouteCore::setGridsAndLayers, FastRouteCore::setupHeap3D, class FastRouteCore, namespace grt, struct parent3D
-- `97c091ce08` grt: reduce memory footprint, don't allocate space for unused information — GlobalRouter::applyNetObstruction
-- `1fe08158b2` grt: clear edge NDR deficits in clearNDRnets — Graph2D::clearNDRnets, Graph2D::copyRoutingStateFrom, Graph2D::usedGridsMatchUsage, TEST_F
-- `847cfc1a40` grt: use NDR-aware cost in newrouteLInMaze — FastRouteCore::newrouteLInMaze, TEST_F, class OverflowTestPeer
+### mpl (15)
+- `173d1c2b1f` mpl: refactor PenaltyData and penalty members across SA — SACoreHardMacro::calNormCost, SACoreHardMacro::calPenalty, SACoreHardMacro::initialize, SACoreHardMacro::restoreState, SACoreHardMacro::saveState, SACoreSoftMacro::SACoreSoftMacro, SACoreSoftMacro::calBoundaryPenalty, SACoreSoftMacro::calFixedMacrosPenalty, SACoreSoftMacro::calNormCost, SACoreSoftMacro::calNotchPenalty, SACoreSoftMacro::calPenalty, SACoreSoftMacro::calSoftBlockagePenalty …
+- `c2031eb9b5` mpl: update Graphics usage of PenaltyData — Graphics::report, Graphics::resetPenalties, class Graphics : public web::Renderer, public MplObserver, class MplObserver
+- `e78c3acd57` mpl: PenaltyTerm for area — SACoreHardMacro::initialize, SACoreHardMacro::run, SACoreHardMacro::setWeights, SACoreSoftMacro::calPenalty, SACoreSoftMacro::getNormNotchPenalty, SACoreSoftMacro::initialize, SimulatedAnnealingCore, calGuidancePenalty, class SimulatedAnnealingCore, getArea, getMacros, reportCoreWeights
+- `2687c5cc1a` mpl: remove unused getters for penalties — SACoreSoftMacro::isValid, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, getArea
+- `08b0d31ff4` mpl: refactor Graphics's Penalty related code — Graphics::penaltyCalculated, Graphics::saStep, SACoreSoftMacro::calBoundaryPenalty, SACoreSoftMacro::calFixedMacrosPenalty, SACoreSoftMacro::calNotchPenalty, SACoreSoftMacro::calSoftBlockagePenalty, calAreaPenalty, calFencePenalty, calGuidancePenalty, calOutlinePenalty, calWirelength, class Graphics : public web::Renderer, public MplObserver …
+- `ac1e1801cd` mpl: rename PenaltyTerm to Penalty and related variables — Graphics::penaltyCalculated, Graphics::saStep, SACoreHardMacro::initialize, SACoreHardMacro::restoreState, SACoreHardMacro::run, SACoreHardMacro::saveState, SACoreHardMacro::setWeights, SACoreSoftMacro::SACoreSoftMacro, SACoreSoftMacro::calBoundaryPenalty, SACoreSoftMacro::calFixedMacrosPenalty, SACoreSoftMacro::calNotchPenalty, SACoreSoftMacro::calSoftBlockagePenalty …
+- `58876112a4` mpl: reactor SA initialize — SACoreHardMacro::restoreState, SACoreSoftMacro::restoreState, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore, reportLocations
+- `99a30145a8` mpl: remove uneeded weights storage in SA — SACoreHardMacro::restoreState, SACoreSoftMacro::SACoreSoftMacro, SACoreSoftMacro::calBoundaryPenalty, SACoreSoftMacro::calNotchPenalty, SACoreSoftMacro::calSoftBlockagePenalty, SimulatedAnnealingCore, calFencePenalty, calGuidancePenalty, calOutlinePenalty, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore
+- `b6bc17c96e` mpl: rename reportCoreWeights to reportWeights — SACoreHardMacro::setWeights, SACoreSoftMacro::resizeOneCluster, class SimulatedAnnealingCore, report
+- `0e829f1057` mpl: refactor calNormCost — SACoreHardMacro::run, SACoreSoftMacro::isValid, calGuidancePenalty, class SACoreHardMacro : public SimulatedAnnealingCore<HardMa, class SACoreSoftMacro : public SimulatedAnnealingCore<SoftMa, class SimulatedAnnealingCore
+- `6887b47f36` mpl: better variable names — Graphics::addChartPoint, SACoreSoftMacro::calBoundaryPenalty, SACoreSoftMacro::calFixedMacrosPenalty, SACoreSoftMacro::calNotchPenalty, SACoreSoftMacro::calSoftBlockagePenalty, SACoreSoftMacro::restoreState, calFencePenalty, calGuidancePenalty, calOutlinePenalty, calWirelength, getMacros
+- `ed437d709b` mpl: rename overlap_penalty back to penalty in calGuidance — calGuidancePenalty
+- `8203065275` mpl: tests for penalties
+- `59426f7d7c` clang-format — class TestSACorePenalties : public MplTest
+- `059ae097b5` clang-tidy — Graphics::report
 
-### (top) (12)
-- `29432e0625` dft: add scan optimization algorithm source files — filegroup
-- `f357f5dcab` dft: implement clustering algorithm for scan chain optimization
-- `d47a94535a` dft: refactor executeDftPlan to support scan_opt re-stitching
-- `ae6b9c4858` dft: update build — filegroup
-- `4923866d03` dft: add scan_opt regression/CI test
-- `2a8b7f880b` test: raise the jpeg antenna limits for the NDR deficit change
-- `211f67c73c` build: refresh generated Bazel registry metadata
-- `02868f8910` build: keep shared lockfile repair out of feature changes
-- `ff8d9f6bfb` test: raise ibex_sky130hd skew and aes_sky130hs antenna limits
-- `422609299e` build(deps): bump setuptools from 84.0.0 to 84.1.0 in /bazel
-- `50e9dc630d` update bazel flow test metrics
-- `9752406140` test: update ibex and jpeg_sky130hd flow metrics after master merge
+### gpl (9)
+- `9dacff1e24` bazel: keep layering_check on for gpl fft_gpu_test
+- `86dfa64051` web: a script view for gui:: commands with no Qt window — GraphicsImpl::gifEnd, GraphicsImpl::saveLabeledImageImpl
+- `1e2d339519` gpl: decide incremental phase 2 and report reverts from the saved snapshot — NesterovPlace::isDiverged, NesterovPlace::runTimingDriven, NesterovPlace::updateNextIter, Replace::doIncrementalPlace, class NesterovPlace
+- `fb67fcfb4b` gpl: start each Nesterov run without an earlier run's min hpwl — NesterovPlace::doNesterovPlace, NesterovPlace::reset
+- `0e122eb041` gpl: start the incremental penalty guard from the restored overflow — NesterovPlace::doNesterovPlace
+- `88d6c64e04` gpl: include the header providing PlaceResult in nesterovPlace.cpp
+- `6680dd6445` gpl: weight predicted clock leaf nets in -power_driven — NesterovBaseCommon::getWireLengthGradientWA, NesterovBaseCommon::prepareDeviceWlGradients, NesterovBaseCommon::updateWireLengthForceWA_native, NesterovPlace::doNesterovPlace, NesterovPlace::runTimingDriven, NesterovPlaceVars::NesterovPlaceVars, PlaceOptions::validate, PowerBase::PowerBase, PowerBase::inDbITermDestroy, PowerBase::setPowerNetWeights, Replace::Replace, Replace::initNesterovPlace …
+- `bb93259f12` gpl: pass the cts argument to Replace in the newer tests — class KnownAnswerTest : public tst::Fixture, class MetamorphicTest : public tst::Fixture, class NesterovPlaceTest : public tst::Fixture, class PlaceResultTest : public tst::Fixture
+- `aeb81c8d98` gpl: test the clock leaf nets of a clustered clock — TEST_F, class NesterovBaseCommon
 
-### drt (10)
-- `4b734fbd99` drt: limit check_drc markers to each worker check region — FlexGCWorker::setDrcBox, TritonRoute::getDRCMarkers, class FlexGCWorker, filegroup, or_integration_tests
-- `1cd3cc7a15` drt: use pass/fail checks for worker-boundary Bazel tests — filegroup
-- `51488508ce` drt: check the requested region before the worker box — TritonRoute::getDRCMarkers
-- `000496e8c6` drt: move worker-boundary coverage to GC unit tests — class FixtureWithParam : public GCFixture,, class TritonRoute : public PinAccessService, filegroup, or_integration_tests, struct GCFixture : public Fixture
-- `0ae9e6469e` drt: default pin access from layer routability — FlexPA::EnoughAccessPoints, FlexPA::createMultipleAccessPoints, FlexPA::filterViaAccess, FlexPA::genAllAccessPoints, FlexPA::isIOTerm, class FlexPA, target_include_directories
-- `7524159c66` drt: review compliance — FlexPA::filterViaAccess, FlexPA::isIOTerm
-- `7afc9dc3f7` drt: restrict imported via figures to the GC context — FlexGCWorker::Impl::initRouteObj, FlexGCWorker::setDrcBox, INSTANTIATE_TEST_SUITE_P, TritonRoute::getDRCMarkers, class FlexGCWorker, class GCWorkerBoundaryFixture : public FixtureWithParam<int>, struct GCFixture : public Fixture
-- `afca462a94` odb: drop redundant cut_class_valid from dbTechLayerCutEnclosureRule — io::Parser::setCutLayerProperties
-- `f3e80f804c` drt: pa checks for any routing layer above or below when deciding via access — FlexPA::createMultipleAccessPoints, FlexPA::filterViaAccess, FlexPA::isRoutableLayer, INSTANTIATE_TEST_SUITE_P, class FlexPA
-- `d694e4262e` drt: keep std cell and macro pins on up-via access — FlexPA::filterViaAccess
+### odb (9)
+- `1c0ea0a779` odb: LEF parser stores LEF58_ENCLOSURETABLE instead of discarding it — TEST_F, class lefTechLayerCutEnclosureTableRuleParser, lefTechLayerCutEnclosureTableRuleParser::checkCutClass, lefTechLayerCutEnclosureTableRuleParser::parse
+- `ca80d01086` odb: use std::ranges::find in dbGroup net removal loops — dbGroup::addGroundNet, dbGroup::addPowerNet, dbGroup::removeNet
+- `4f14f8121b` odb: scope iterators to their if/else blocks in dbGroup net methods — dbGroup::addGroundNet, dbGroup::addPowerNet, dbGroup::removeNet
+- `b229a21bc4` odb: plumbing of the enclosure table property — TEST_F, lefTechLayerCutEnclosureTableRuleParser::setCutClass, lefTechLayerCutEnclosureTableRuleParser::setWidth
+- `44d0f6d464` odb: read all VOLTAGESPACING statements in LEF58_VOLTAGESPACING — TEST_F, filegroup, namespace odb, parseRule
+- `74323c4e07` odb: add warning to inform the user that LEF58_VOLTAGESPACING is not currently used — TEST_F, class lefTechLayerVoltageSpacing, class lefinReader, lefinReader::init, lefinReader::layer, lefinReader::lefinReader, lefinReader::readLefInner, parseRule
+- `03e0c814d5` odb: read all SPACINGTABLE statements in LEF58_SPACINGTABLE — TEST_F, addSpacing, class lefTechLayerSpacingTablePrlParser, filegroup, parse
+- `ca010e2968` formatting — parse
+- `80912c2b22` clang-tidy — lefTechLayerCutEnclosureTableRuleParser::parse, lefTechLayerCutEnclosureTableRuleParser::setWidth
 
-### mpl (9)
-- `dfb7cc1cf9` web: add a Clusters panel and a cluster coloring overlay — HierRTLMP::commitClusteringDataToDb, HierRTLMP::createGroupForCluster, filegroup, or_integration_tests
-- `4a20e9b08a` web: move the Clusters panel into the Hierarchy tab — HierRTLMP::commitClusteringDataToDb, HierRTLMP::createGroupForCluster
-- `036fe54759` web: keep a hidden Hierarchy view from collapsing its columns
-- `25265c5067` mpl: revert the pre-existing dbGroup handling — HierRTLMP::commitClusteringDataToDb, HierRTLMP::createGroupForCluster, filegroup, or_integration_tests
-- `399ef84ff6` mpl: refactor configuration, one source of defaults — HierRTLMP::HierRTLMP, HierRTLMP::computeWireLength, HierRTLMP::createGroupForCluster, HierRTLMP::setGuidanceRegions, MacroPlacer::MacroPlacer, MacroPlacer::blockMacroChannels, class HierRTLMP, class MacroPlacer, getMacroPlacer, namespace mpl, proc rtl_macro_placer, set_debug_cmd …
-- `2dcafbb425` mpl: refactor debug config — HierRTLMP::computeWireLength, HierRTLMP::configure, MacroPlacer::blockMacroChannels, class HierRTLMP, class MacroPlacer, getOptions, namespace mpl, proc parse_macro_name, rtl_macro_placer_cmd, struct MacroPlacerOptions
-- `7ff36f5b4b` mpl: rename MacroPlacer::place to run — MacroPlacer::MacroPlacer, class MacroPlacer, rtl_macro_placer_cmd
-- `52a84afec9` mpl: prevent crashes when running mpl_debug without gui — Graphics::Graphics, Graphics::penaltyCalculated, Graphics::startSA
-- `0f5136b64d` mpl: update report_directory behavior — HierRTLMP::configure, HierRTLMP::placeChildren
+### syn (7)
+- `f5cfb1003d` syn: Add missing call to setup diagnostics — elaborateImpl
+- `194687cd30` syn: Update for sv-elab dropping `ir::Const` — BackendGraphBuilder::Unop, BackendGraphBuilder::add_write_port, BackendGraphBuilder::connect, class BackendGraphBuilder : public BackendGraphBuilderBase, class NetProxy, struct Net, struct Value
+- `4527ef9fe2` syn: Drop redundant constant folding layer — BackendGraphBuilder::Biop, BackendGraphBuilder::Unop, BackendGraphBuilder::fromBundle
+- `d992836b60` syn: Drop test after error handling changes upstream — TEST_F
+- `6a54c6e27d` syn: Add stub for SR DFF instantiation — BackendGraphBuilder::add_aldffe, class BackendGraphBuilder : public BackendGraphBuilderBase
+- `f76daf3fd9` syn: Reserve result in advance — struct Value
+- `05f5c81f30` syn: Add missing includes flagged by clang-tidy
 
-### syn (3)
-- `59f0bdd207` syn: L-IR core types (ids, ops, constants, names) — messages_txt
-- `4e6174f7fb` syn: avoid a 32-bit shift in NameInterner's hash — class NameInterner
-- `637e9f7001` syn: clang-tidy cleanups in L-IR tests — TEST
+### drt (6)
+- `0a65a81f8c` drt: ingest LEF58_ENCLOSURETABLE rules into a per-layer constraint list — class frLayer, class frLef58KeepOutZoneConstraint : public frConstraint, io::Parser::setCutLayerProperties
+- `1783752c43` drt: branch-free grid direction helpers — FlexGridGraph::getNextGrid, class FlexGridGraph
+- `97e8a44f43` drt: branch-free from review — class FlexGridGraph
+- `91e2e152fa` drt: keep layer maps valid during grid initialization — FlexGridGraph::initEdges
+- `b401d5cdf6` odb/drt: plumbing from odb to frLayer — frConstraint::getViolName, io::Parser::setCutLayerProperties
+- `994b32924c` drt: print block and master terms instead of recursing
 
-### ant (2)
-- `4fa5708f3e` test: Check metrics cleanup and move antenna test pin — TEST_F
-- `38b664069e` ant: Move completed cumulative antenna chain — AntennaChecker::Impl::calculateCAR
+### cts (3)
+- `02b4223795` cts: add predictSinkClusters on the CTS sink clustering path — HTreeBuilder::initSinkRegion, HTreeBuilder::legalize, HTreeBuilder::legalizeOneBuffer, HTreeBuilder::preSinkClustering, TechChar::initCharacterization, TechChar::trimSortBufferList, TritonCTS::addClockSinks, TritonCTS::checkCharacterization, TritonCTS::initClockTreeForMacrosAndRegs, TritonCTS::setBufferList, class HTreeBuilder : public TreeBuilder, class TechChar …
+- `da2a7746f6` cts: drop the else after logger error in initSinkBufferInputCap — TechChar::initSinkBufferInputCap
+- `44ada3a5ba` cts: set block_ before predicting sink clusters — TritonCTS::setupSinkClustering
 
-### dpl (2)
-- `4569e4033e` dpl: respect oriented fixed macro footprints — NegotiationLegalizer::initFromDb, class OpendpTest : public tst::Fixture, filegroup
-- `acabd565a7` dpl: refresh fixed macro regression outputs
+### cut (3)
+- `594d569f1d` cut: Test endpoint on combinational cell — TEST_F, class AbcTest : public tst::Fixture
+- `5a42ad74ec` cut: Fix handling of endpoints on combinational cells — GetConstantVertexIfExists, LogicExtractorFactory::AddMissingVertices, LogicExtractorFactory::BuildLogicCut, LogicExtractorFactory::GetCutInstances, LogicExtractorFactory::GetCutVertices, LogicExtractorFactory::GetPrimaryOutputs, class LogicExtractorFactory
+- `44e2cd3e4c` cut: Add instance null check in IsSupportedByAbc() — LogicExtractorFactory::IsSupportedByAbc
 
-### gpl (2)
-- `22d6187a40` gpl: sub dbu movement on ultra low util fps spuriously fire divergence — NesterovBase::nesterovUpdateStepLength, TEST_F, class TimingRepairIntegrationTest : public tst::IntegratedFi
-- `b02a5cb054` address reviewer feedback — NesterovBase::nesterovUpdateStepLength
+### grt (3)
+- `1b2964d0ef` grt: unify initial routing storage in Steiner trees — FastRouteCore::addNet, FastRouteCore::clear, FastRouteCore::clearNets, FastRouteCore::coeffADJ, FastRouteCore::copyStTree, FastRouteCore::fluteCongest, FastRouteCore::gen_brk_RSMT, FastRouteCore::run, class FastRouteCore, namespace grt
+- `0fdf219c4f` grt: clarify initial routing contracts and diagnostics — FastRouteCore::copyStTree, FastRouteCore::gen_brk_RSMT, FastRouteCore::netCongestion, FastRouteCore::run, class FastRouteCore
+- `c6ab4d87c7` grt: connect pad pins at their core-facing edge — CUGR::restoreNetRoute, GRNet::GRNet, GlobalRouter::findOnGridPositions, GlobalRouter::findPinAccessPointPositions, GlobalRouter::findPins, GridGraph::findODBAccessPoints, GridGraph::selectAccessPoint, GridGraph::selectAccessPoints, Pin::Pin, Pin::determineEdge, class GRNet, class Pin …
 
-### ppl (2)
-- `17c7f9cbd4` ppl: make place_pin snap to edge for all floorplans — IOPlacer::excludeBoundaryShape, IOPlacer::getEdgeString, IOPlacer::movePinToTrack, IOPlacer::placePin, class IOPlacer, struct IOPlacer::ManualPinBlocking
-- `8be7af101d` ppl: fix wording
+### OpenRoad.cc (2)
+- `92994ab106` ram: integrate OpenSTA for timing and power reporting — OpenRoad::init
+- `6680dd6445` gpl: weight predicted clock leaf nets in -power_driven — OpenRoad::init
 
-### psm (2)
-- `946aa96f4b` psm: remove solution when voltage or powers are modified — IRSolver::getVoltage, IRSolver::solve, IRSolver::solveAssembly, PDNSim::clearSolvers, PDNSim::setDebugGui, class IRSolver, class PDNSim : public odb::dbBlockCallBackObj
-- `14b7914cfa` psm: only clear when values change — PDNSim::clearSolutions, PDNSim::setDebugGui
+### dbSta (2)
+- `fe8530b208` rsz, dbSta: fix repair_clock_inverters crash on hierarchical netlists — dbNetwork::makeNet
+- `fbda896123` rsz: Preserve hierarchical clock connections when cloning inverters — dbNetwork::makeNet
 
-### utl (2)
-- `4f70bb1a72` web: require an access token to use the viewer — add_library, gtest_discover_tests, test_suite
-- `399ef84ff6` mpl: refactor configuration, one source of defaults — convert
+### gui (2)
+- `92dad569ad` gui: give every build the gui:: commands — Gui::init, Gui::requestUserInput, class QtGuiBackend : public GuiBackend, else, enabled, fit, initGui, package, set, trigger_action
+- `86dfa64051` web: a script view for gui:: commands with no Qt window — DisplayControls::checkControlByPath, check_display_controls, class DisplayControls : public QDockWidget,, class QtGuiBackend : public GuiBackend, clear_highlights, design_created, filegroup, namespace std, package, proc gif_header, proc png_size, save_display_controls …
 
-### dbSta (1)
-- `a7b7b15178` dbSta: check cross-layer pin alignment — IpChecker::checkPinRoutingGridAlignment, class IpChecker, namespace sta, or_integration_tests
-
-### gui (1)
-- `cb14951b3f` gui: give every build the gui:: commands — Gui::init, Gui::requestUserInput, class QtGuiBackend : public GuiBackend, else, enabled, fit, initGui, package, set, trigger_action
-
-### rcx (1)
-- `cf1c3b1c28` odb: ensure single binding point if a pin contain multiple wire segments — or_integration_tests
+### dpl (1)
+- `c0e87a7cab` dpl: negotiation, fixes for diamond recoveries, — NegotiationLegalizer::diamondRecovery, NegotiationLegalizer::runNegotiation, NegotiationLegalizer::sortByNegotiationOrder, Opendp::detailedPlacement, class NegotiationLegalizer
 
 ### tst (1)
-- `4fa5708f3e` test: Check metrics cleanup and move antenna test pin — MetricsCapture::MetricsCapture
-
-### wmk (1)
-- `4f70bb1a72` web: require an access token to use the viewer — deriveStageKey, derive_stage_key_cmd, isWatermarkStage, random_hex_cmd
+- `e9fd614481` web: launch the browser without a shell — namespace tst
 
 ## OpenSTA
 
-- `32e049553` bazel: export dcalc/DmpCeff.hh from opensta_lib
-- `8dd7ba8b3` check_setup: follow set_max_delay through, no false positives on macro blocks
-- `3121ddf07` write_timing_model: write a constant output as that constant
-- `f3114b7b0` check_setup: keep the port warnings' wording
-- `124d58e70` write_timing_model: only the netlist's constants become constant outputs
-- `554e2f9d6` rename prima4 -> prima10
-- `102fc163b` latch d->q timing sense resolve #556
-- `cc365d091` PrimaDelayCalc::parasiticDFS loops
-- `bebcb14c2` Noise delay bug fixes
-- `1d6090128` vcd x transitions count as .5
-- `05a727769` check_setup: report a register no clock reaches on its launch edge
-- `0727ce854` prima set_driving_cell seg fault resolves #559
-- `1ccf5bdfa` multi-driver net missing load pin index (broken by fc6ed303)
-- `83ae4068c` Fix map::at in loadSlewChanged for output->output arc fanout (#560)
-- `0d29255ae` rename incr_dcalc_out_to_out_arc -> dcalc_incr_out_to_out_arc
-- `c0b03e4ee` present segfault on is_clock with blackbox (#561)
-- `e67ee8b3c` Levelize: invalidate arrivals when a loop cut moves (#554)
-- `bfafd97cc` check_setup: count only the checked mode's clock arrivals
-- `935ee8ee9` check_setup: if block instead of continue in the launch edge scan
-- `214c110f9` check_setup: find only clock arrivals for -no_clock
-- `2b8d4dfb4` ChangeLog
-- `da5123080` define_scene: reject -liberty/-spef with min/max variants
-- `5e0c372c6` prima stiff parasitics resolves #565
-- `6ca0e925d` ArrivalVisitor copy keeps clks_only
-- `ea312e616` Move clk_arrivals_threads test to search/test
-- `c0e900ae3` ArrivalVisitor copy keeps clks_only (#567)
-- `1a906936f` gnuplot prima order
-- `d3de5b4ab` Liberty hasCcsModels
-- `05201d5b6` delay noise ccs warnings
-- `b32a2d2fa` noise null net checks
-- `3e6416733` noise net driver check
-- `213fd6534` noise doc
-- `065bd434e` release 3.2.0
-- `50f311b73` annotate_noise_delays mcmm support
-- `236f7d733` prima warnings
-- `bea09a037` DelayNoise::arrivalWindowsOverlap
-- `aceb5cbb4` noise warning
-- `4eef5e990` noise prima warn
-- `13d5720d3` Sta::libraryHasCcsModels leak
-- `ebb53fd95` alignAggressors seg fault
-- `894e39543` comments
-- `c1a9bb65d` noise coupling cap checks
-- `0dbcf8367` noise preamble reset
-- `7b774e882` report/annotate reuse results
-- `73f8326f1` report_noise_delay -max_count sort by max incr
-- `f0d188fca` rm read_power_activities
-- `57acd3640` Sdc: fix stale port delay leaf pin map entries (#563)
-- `b7381ee61` SMALLFIX: Fix Liberty writer for slash and dollar bus names (#464)
-- `8bc0bfe9f` const PortDirection singletons
-- `e92007612` rm read_power_activities
-- `590b89e79` Search::tnsDecr use iter
-- `8e8bcf7a4` rm makeVertexSet
-- `3b6eff9f0` liberty_write_escaped_names use make_result_file
-- `6d552c077` set_sense -type default resolves #562
-- `7515b0436` dcalc slew merge ignore constant disabled arcs
-- `587f6d2a0` delay noise invalid
-- `7fc92e25d` const
-- `d7dabfa5d` report_delay_noise -net headers
-- `02cb5f8e8` Liberty genclk PR #468
-- `816c49e74` saif syntax error
-- `036627e2a` Graph::verticesApply
-- `b395bb08d` Network::pinIterator()
-- `564d3efb5` dcalc slew merge ignore cond disabled arcs
-- `a8c6e8245` sdc: clean up and move constraints on deleted pins, instances and nets
-- `7feca37ba` sdc: free instance constraints on delete, default moveConstraints nets
-- `e09a99715` gzip gcd_sky130 files
-- `617319be1` sdc: one moveConstraints per pin, instance or net
-- `2ce671ccc` sdc: follow OpenSTA style in constraint moves, guard self-moves
-- `0adf965e1` Read long -through name lists in linear time (#573)
-- `b8a631ade` Fix fork tests after upstream merge
-- `9bc3fa3a9` Sta: move analysis corner SDC constraints in moveConstraints
+- `7a8e88381` power: remove 1/slew activity limit
+- `a01ddbf45` power: recalculate instance power after delay changes
+- `4a7cdc030` power: limit propagated activity without clocks
+- `58b6e7ae9` power: use clock gate test enable in gated clock activity
+- `7385c5173` power: fix clock gate test pin review findings
+- `9b2492cd9` power: fix leakage when conditions with output pins
+- `99ef3accb` power: fix when condition review findings
+- `98509c1ac` search: filteredEndpoints asks isEndpoint on every thread
+- `05115c27c` search: delete a filter's own tags and tag groups, not scan for them
+- `751e7da74` search: a thread caches the tag groups it finds
+- `1b9c2faa8` write_timing_model: visit an input's path ends on every thread
+- `9bf652d62` sdc: path delay -to tested by hash before the -to's ordered sets
+- `ad655089e` sdc: an edited exception's -to objects are hashed again
+- `763ae57cf` search: filter tags are deleted in the order they were listed
+- `d6679a92f` search: a thread collects its filtered arrivals, Search adds them after the visit
+- `38e662aa7` search: tag groups in shards, each with a lock of its own
+- `d2228d970` search: a const tagGroupShard, so reportTagGroups needs no const_cast
+- `3c86125a7` power: clamp test enable duty to [0, 1]
+- `618fc25f6` power: fix when condition output substitution order and constants
+- `ebc4dd5c7` sim: evaluate clock gates again when a test pin driver changes
+- `f11da74c6` power: recompute activities after unset_case_analysis
+- `69f33125c` power: fix review findings in when conditions and clock gate test pins
+- `347bb3f3c` power: clarify clock gate enable comments
+- `667a482c8` search: report_clock_skew -clocks sets clks instead of printing it
+- `99403862e` power: keep the 1/slew limit and invalidate power through the observer
+- `7e29a7a89` power: remove the fork markers from the power fixes
+- `b5c7de26e` power: review follow-ups on the clock gate test pin and the slew limit
+- `9514037fb` power: skip the 1/slew limit for infinite slews
 
-## Pull requests updated this week (100 of 177, most recent first)
+## Pull requests updated this week (100 of 170, most recent first)
 
-- #10784 [open] ram: integrate OpenSTA for timing and power reporting
-- #12197 [open] sv-elab: update to 2026-11-09
-- #9910 [closed] Standalone Per-Command OpenROAD Binaries
-- #12295 [merged] agents: fix stale facts in skills and relax the src/sta rule
-- #12238 [closed] ram: -w_port_words, the words each write port writes
-- #12281 [open] ram: add bit-line segmentation and per-slice mux 2 word-select buffering
-- #12131 [closed] Simplify some unnecessary overrides.
-- #12294 [merged] rsz: add rebuffer reference harness for buffer_varying_lengths
-- #12293 [merged] rsz: add driving cell and driver-sizing variant to buffer_varying_lengths
-- #12150 [merged] odb: avoid segfault in insert_buffer and makeNewName when base name is null
-- #12204 [merged] drt: fix victim and aggressor box y-coordinate corruption across cut checks
-- #12274 [merged] odb: Notify move callbacks when the journal restores an orientation
-- #12260 [open] drt: Support two WITHIN values for LEF58 ADJACENTCUTS
-- #12228 [open] grt: make rudy consider linear nets
-- #12195 [merged] rcx: check that the extraction rules cover the layers the design routes on
-- #12190 [open] syn: L-IR Liberty cell table, register classes and operator specs
+- #12505 [open] web: keep newlines in the Tcl console input
+- #12504 [open] web: keep browser requests off the db while a console command runs
+- #12502 [open] drt: honor TWOSIDES in end-of-line spacing checks
+- #12501 [merged] odb: fix journal undo and redo for nets and parasitics
+- #12500 [merged] odb: record journal entries with one dbJournal::record call
+- #12499 [merged] odb: make read-only db.h methods const
+- #12460 [open] rsz: Fix driver sizing regressions in fully_rebuffer
+- #12304 [open] ret: add new retiming command
+- #12376 [merged] rsz: repair_timing -path_group takes a group the SDC defines
+- #12482 [closed] test: PR description image embedding test (do not merge)
+- #12453 [open] dpl: shrink Pixel from 48B to 16B and flatten Grid::pixels_
+- #12491 [open] gpl: end on Nesterov's iterate, not on its look-ahead
+- #12498 [merged] dpl: remove NegotiationLegalizer friend of Opendp
+- #12497 [merged] dpl: address design-smell findings
+- #11712 [open] Web GUI: replace Leaflet with deck.gl in the layout viewer
+- #12496 [open] dpl: fix check blocked layers
+- #11793 [open] ram: replaced current decoder with hierarchical decoder
+- #12465 [merged] grt: skip unconstrained non-clock nets in incremental resistance-aware 3D maze
+- #12492 [open] gpl: inline the GCell accessors
+- #12478 [open] build(deps): bump the python group across 1 directory with 17 updates
+- #12495 [open] build(deps): bump the actions group across 1 directory with 3 updates
+- #12471 [closed] build(deps): bump actions/create-github-app-token from 3.3.0 to 3.4.0 in the actions group across 1 directory
+- #12331 [open] build(deps): bump the npm group across 2 directories with 2 updates
+- #12494 [open] test: repair timing after global route in the flow tests
+- #12486 [merged] dft: refactor scan_opt helpers found by the design-smells audit
+- #12487 [merged] design-smells skill: run clang-tidy after applying refactorings
+- #12493 [open] est: let makeWireParasitic estimate a clock net
+- #12355 [open] web: fix Open/Save DB paths and show the server's host in file dialogs
+- #12323 [open] drt: keep a pin's truncated end when merge_commit merges overlapping segments
+- #12439 [merged] grt: track Graph2D used-grid bit on Edge, tile grid setup, skip unused 3D NDR caps
+- #12180 [open] rsz: add repair_power (VT-swap power recovery and -vt_budget)
+- #12490 [open] gpl, dpl: place around the OVERLAP outline of rectilinear blocks
+- #12489 [open] cts: add set_cts_latency_offset to clock a sink later or earlier on purpose
+- #12488 [open] grt: add global_route -unguided_only to route only nets without guides
+- #12476 [open] grt: initialize incremental routing from ODB guides before ECO edits
+- #12484 [merged] cut: split long functions and report blif read errors
+- #12481 [merged] cgt: honor -dump_dir, deduplicate gate condition candidates, fix build timer
+- #12485 [open] dbSta: check_ip warns on LEF pins with no Liberty timing arcs
+- #12475 [open] drt: keep pin access across same-geometry master swaps
+- #12427 [open] gpl: weight the diagonal Jacobi wirelength preconditioner by net weights
+- #12480 [merged] cgt: refactor ClockGating::Impl::run and network builders
+- #12479 [merged] ant: remove duplication found by the design-smells audit
+- #11945 [open] web: draw overlays once per saved image, with selection and highlight groups
+- #12477 [merged] mpl: split SA core files by responsibility and rename to SACore*
+- #12472 [closed] build(deps): bump the python group across 1 directory with 15 updates
+- #12470 [open] docs: explain regression tests and debugging workflows
+- #12463 [merged] docs: explain regression tests and debugging workflows
+- #12438 [open] grt: add admissible 3D A* heuristic and sparse distance reset
+- #12415 [merged] gpl: write placed cells back at the center gpl placed them
+- #12345 [merged] drt: extract access point translation
+- #11946 [open] web: DRC markers in saved images
+- #12474 [merged] Add design-smells agent skill
+- #12076 [open] par: account for cut delay in timing-aware refinement
 - #12292 [open] odb: preserve EXCEPTPGNET in DEF blockages
-- #12267 [open] rsz: Preserve hierarchical clock connectivity during `repair_clock_inverters`
-- #12145 [merged] test: Check metrics cleanup and move antenna test pin
-- #12136 [merged] drt: route from iteration 0 when resuming with unrouted nets
-- #12077 [merged] odb: ensure single binding point if a pin contains multiple co-linear wire segments
-- #12123 [open] cut: Fix handling of endpoints on combinational cells 
-- #12248 [open] pex: block shapes, the evaluator in the library, and a lane index
-- #12019 [merged] ppl: make place_pin snap to edge for all floorplans
-- #12011 [closed] dft: do not dereference the deque end when stitching a chain
-- #12290 [open] Web GUI: a slack histogram bar lists the endpoints it counted
-- #11728 [merged] CTS: fix inverter tree classication
-- #12288 [merged] dbSta: build each hierarchical mod net once in Verilog2db
-- #12289 [open] build(deps): bump the python group across 2 directories with 25 updates
-- #12257 [closed] build(deps): Bump the python group across 2 directories with 23 updates
-- #12287 [open] build(deps): bump the actions group across 1 directory with 4 updates
-- #12256 [closed] build(deps): Bump the actions group across 1 directory with 3 updates
-- #11854 [open] build(deps): bump three from 0.160.0 to 0.187.0 in /src/web in the npm group across 1 directory
-- #11841 [closed] rcx: write hierarchical names for objects created in sub-modules
-- #12286 [open] mpl: refactor top-level method structure and add support for site grid snap
-- #11760 [open] mpl: snap macros to the site grid of the core rows
-- #12285 [open] rsz: Don't treat data and clock buffers as equivalent cells in resizing
-- #12258 [open] mpl: move feasibility checks to a dedicated abstraction
-- #12284 [closed] build: remove unused vendored mockturtle
-- #12273 [merged] Enable libc++ fast hardening; log failures with symbolized stack traces
-- #10864 [open] cts: add -num_max_leaf_sinks knob and report_clock_tree QoR command
-- #12275 [merged] rsz: Bug fixes for resizer for hybrid row design CTS
-- #12264 [open] dpl: fix checkPadding for row unaligned instances
-- #12261 [open] cts: make register-only clock gates sinks of their parent tree
-- #12283 [open] dpl: pdn aware phase 2
-- #11122 [merged] Web GUI: add an Instance Groups view to the Hierarchy widget, color-coded in the layout
-- #12282 [open] build(deps): Bump soupsieve from 3.0.3 to 4.0 in /bazel
-- #12280 [open] grt: save the guides of every net rerouted during FR incremental congestion recovery
-- #12253 [closed] grt: fix FastRoute incremental congestion
-- #11370 [merged] web: add schematic timing-path views and navigation
-- #12177 [open] Make getting processor count more portable.
-- #12082 [merged] Web GUI: make tabs that don't fit (like Charts) easy to reach
-- #12270 [merged] agents: add run-web-viewer skill
-- #12276 [open] syn: Bring changes from sv-elab upstream 
-- #12214 [merged] gpl: Fix 2 timing driven design revert bugs when also using -rd
-- #12272 [open] odb: use std::ranges::find in dbGroup net removal loops
-- #12216 [open] docs: Fix publication link on landing page
-- #12266 [merged] drt, odb, rsz: fix out-of-bounds vector iterator operations and lookup clamps
-- #12109 [merged] rsz: Exclude disabled Liberty arcs in Resizer::driveResistance
-- #12139 [open] mpl: consolidate SA penalties into a vector of Penalty
-- #12234 [closed] web: a slack histogram bar drills down with the histogram's filters
-- #12149 [open] save goldens as plain files rather than executable files
-- #12251 [open] rsz, dbSta: fix repair_clock_inverters crash on hierarchical netlists
-- #11858 [merged] web: widening a table column widens the table (Qt parity)
-- #12245 [open] drt: rename misnamed hasCornerSpacingConstraint to hasMinStepConstraint
-- #12265 [open] update sta
-- #12263 [merged] grt: report design-level metrics only, not per incremental reroute
-- #11897 [merged] web: show bump footprints and logical inter-die links in 3D
-- #11040 [merged] web: add schematic back navigation
+- #12447 [merged] mpl: clean up SimulatedAnnealingCore and speed up restoreState()
+- #11872 [open] rsz: repair_timing keeps the estimated parasitics source
+- #12433 [open] gpl: renaming for clarity
+- #12468 [merged] dpl: make the grid in legalCellPos when it has no pixels
+- #12464 [open] Use direct @openroad-pip//<pkg> labels instead of loading requirements.bzl
+- #12394 [merged] dft, gpl: keep SDC constraints when scan_replace and cluster_flops re…
 - #11440 [open] Use Kokkos instead of OpenMP
-- #12233 [closed] dpl: run diamond recovery when negotiation phase 2 hits its iteration limit
-- #12122 [open] dpl: fail in seconds, not 82 minutes, when no search can legalize within the window
-- #11772 [merged] drt: default pin access
-- #12100 [open] gpl, cts: Expand -power_driven mode to clock leaf nets using virtual CTS sink clustering
-- #11698 [merged] drt: restrict imported via figures to the GC context
-- #12231 [open] fsv: include <stdexcept> in FieldSolver.cpp
-- #12147 [open] cts: latency balancing times only the clock network, CTS 101.8 -> 47.8 GB on XSTile, same tree
-- #12239 [open] ram: write enable, hold and takes buffered per eight bits
-- #11522 [open] dbSta: check Liberty transition tables and input capacitance in check_ip
-- #12201 [merged] dft: Speedup executeDftPlan() by preventing repeated full STA rebuilds
-- #12096 [open] drt: generate pin access points on preferred upper-layer tracks
-- #12211 [open] drt: preserve cut classes on DEF-imported and generated vias
-- #12259 [merged] bazel: build everything with BOOST_ASIO_NO_DEPRECATED
-- #12242 [merged] rsz: Add regression test for cross-module gate cloning
-- #12127 [open] ord: Reduce memory leak
-- #11421 [merged] odb: add dbTechLayerCutEnclosureTableDefRule schema
-- #12232 [merged] gpl: keep positions when initial placement has nothing to anchor them
-- #12255 [merged] utl: fix clang-tidy warnings
-- #12219 [closed] build(deps): bump the python group across 2 directories with 22 updates
-- #12218 [closed] build(deps): bump the actions group with 2 updates
-- #12254 [open] grt: connect pad pins at their core-facing edge
-- #10715 [closed] odb: decompose non-rectilinear LEF polygons into rectangles (#10256)
-- #12249 [merged] bazel: fix clang-tidy lint binary name; fail CI if clang-tidy breaks
-- #12252 [merged] ci: run Gemini triage only in The-OpenROAD-Project/OpenROAD
-- #12222 [merged] Update OpenSTA 11/10
-- #12169 [open] odb: fix multi-patterning wire mask spacing and recolouring in write_def
-- #12098 [closed] mpl: Improve macro-placer simulated annealing robustness and packing quality
-- #12236 [open] rsz: Fix VT swap for flows that change dont_use VTs
-- #12244 [merged] pex: TestModelBuilder independent of the seed; a resume finds an unfitted planed crossing table
-- #12210 [open] dpl: recover insufficient native pin access with legal cell moves
+- #12452 [open] build(bazel): unify --force_pic and accept optional bazelrc secret in Dockerfile
+- #12353 [open] cts: clustering's min-cost flow costs are int64_t
+- #12442 [open] gpl: skip nets/pins in getUniformTargetDensity and use row-major fillSiteRect
+- #12374 [closed] gui: service Tcl's event queue while Qt runs the main loop
+- #12437 [open] rsz: repair_tie_fanout option reporting
+- #12457 [merged] rsz: compute repairNetWire split length in double without subtraction
+- #12260 [open] drt: Support two WITHIN values for LEF58 ADJACENTCUTS
+- #12450 [merged] grt: replace CUGR res-aware routing with a criticality-weighted delay cost
+- #12400 [open] rsz: report at most the requested number of long wires
+- #12406 [open] drt: Fix 6 crashes/errors observed during detail_route
+- #12404 [open] pex: accuracy of ends, pads and pins against the field solver
+- #12397 [merged] gpl: replace BiCGSTAB with double-prec ConjugateGradient in InitialPlace
+- #12440 [closed] rsz, grt, est: unblock RerouteMove for res-aware nets and fix guide-restore parasitic invalidation
+- #11556 [open] test: update script for easier test updating
+- #12351 [merged] cts: connect every sink when two share a location
+- #12473 [open] web, fsv: add interactive 2D field solver panel
+- #12456 [open] agents: add test-pr skill
+- #11944 [merged] web: save_image renders the script view
+- #12183 [open] Web GUI: time out stalled connections, cap them, and bound max_paths
+- #12455 [closed] build(deps): bump the python group across 1 directory with 12 updates
+- #12424 [open] bazel: write the version into every local OpenROAD build
+- #12041 [open] Slack histogram: count each endpoint once across path groups
+- #12024 [open] Web: rebuild heat maps when an option changes
+- #12395 [open] gpl: keep cluster_flops from mixing reset polarities
+- #12469 [open] dpl: re-place ripped-up cells in id order
+- #11921 [open] test: make ./regression -R select Bazel tests
+- #12467 [open] drt: anchor GC patch wires on the patch layer
+- #12387 [merged] ord: free the Verilog network's instance tree after link_design
+- #12448 [open] dpl: Size CELLROW edges by the cell's rows, not the grid
+- #12365 [open] syn: L-IR modules, designs, builder and well-formed checker
+- #12368 [open] rsz: move fully_rebuffer toward min-delay buffering
+- #12384 [merged] fix(web): size detached tables from their own font size
+- #12461 [open] odb: fix write_def syntax and formatting for coloured routing RECT
+- #12466 [open] Update clang-format to 23.1.5 and platformdirs to 4.14.7
+- #12329 [merged] rsz: placement density api for pnr-aware
+- #12429 [merged] build(deps): bump actions/setup-java from 6.2.0 to 6.3.0 in the actions group across 1 directory
+- #12172 [merged] grt: unify initial routing storage in Steiner trees
+- #12459 [closed] grt: use persistent sparse d1_3D_ reset in FastRoute 3D maze routing
+- #12390 [open] Flatten structure of dst: no src/ and include/ subdirectory anymore.
 
-## Issues updated this week (69)
+## Issues updated this week (31)
 
-- #11684 [open] RFC: repair_timing, a user callback to end a phase at its knee
-- #12198 [closed] drt: SPACINGTABLE ORTHOGONAL marker records its victim boxes with the upper y taken from the x coordinate
-- #12052 [closed] OpenRCX: extMeasure::calcRes0 segfaults on a null getRes() result when a rules file has sparse per-layer tables
-- #12291 [open] odb: EXCEPTPGNET is lost during DEF import and export
-- #11993 [closed] detailed_route: resuming from DRC markers in the db leaves unrouted nets unrouted (ECO after repair_design / repair_antennas)
-- #11271 [closed] RCX-0111: `has a loop at ... , on bterm` reported on a net with no loop
-- #11677 [closed] CTS: flops behind a clock inverter get no tree after a macro/register split
-- #11389 [closed] web: gui cannot be open if firefox is already running in another host
-- #7959 [closed] Display MPL cluster results
-- #11893 [open] dbSta: top port order in write_verilog -include_pwr_gnd and write_timing_model differs between the pdngen session and a read_db session
-- #11222 [closed] gui: Free ruler only works in X
-- #4872 [open] Create an IP Checker Utility
-- #12171 [open] grt: pad pin with shapes on several layers gets its connection on the bond-pad layer; port on the pad pin is routed as a separate pin
-- #10770 [open] `syn` does not infer latches — silently emits a combinational loop
-- #12277 [open] syn: division and modulo with a non-constant divisor are dropped at export, leaving outputs undriven
-- #11892 [closed] Make it easier to find "Charts" in web GUI
-- #12279 [open] dpl: legalCellPos/nearestBlockEdge moves a cell onto an abutting macro
-- #12278 [open] rsz: buffers inserted with placement parasitics are left on top of macros
-- #11159 [closed] Document the non-local invariants in code: pdn ordering and obstruction rules, and the same pattern in tap and ant
-- #11626 [closed] rsz: no regression test reaches hierarchicalConnect through gate cloning (moved loads in another module) — would a test PR be welcome?
-- #12271 [open] odb: write_def writes a coloured routing RECT as `RECT MASK <raw byte> ( ... )`, which read_def rejects
-- #12269 [open] LEF/DEF lexers hang on a file ending in a comment without a newline where char is unsigned (aarch64, RISC-V)
-- #12268 [open] rsz: should the size-up-match count in RSZ-0051 carry over from an earlier repair_timing call?
-- #12038 [open] check_placement: padding check flags a legal cell above a fixed block whose bottom is in the upper half of a row
-- #12262 [open] dpl: make diamond recovery more informative, and call it when phase 2 reachs max iterations.
-- #11167 [open] [Security] Fix of vulnerabilities similar to issue #11065
-- #11697 [closed] drt: check_drc reports false spacing markers outside worker regions
-- #12016 [closed] insert_buffer segfaults naming the buffer for a single load pin without -buffer_name
-- #12250 [open] repair_clock_inverters segfaults when a clock inverter's output pin carries a dbModNet (hierarchical flow)
-- #8267 [open] DPL: PDN via awareness
-- #12049 [closed] [dbSta] write_spef writes pins of hierarchical cells under instance names that don't exist
-- #12202 [open] drt: LEF58 cut spacing ADJACENTCUTS with two WITHIN values keeps only the first, as the upper bound
-- #12229 [open] drt: LEF58_MINSTEP EXCEPTRECTANGLE under NOBETWEENEOL, and NOADJACENTEOL with or without MINADJACENTLENGTH
-- #12226 [open] drt: LEF58_SPACING ENDOFLINE ... OPPOSITEWIDTH is parsed but never read by the check; is that intended?
-- #12166 [open] odb: write_def drops the MASK of every other wire segment, so a round trip recolours routing
-- #10561 [open] ram: add placement sanity checks to the regression tests (`check_placement`, etc.)
-- #12209 [closed] Testing whether issue assignment works
 - #11340 [open] web: Rendering and navigation are glitchy
-- #12160 [open] cleanup-opportunity: BUILD files never refer to mockturtle in third-partty/
-- #8770 [open] grt/drt: Add support for routing secondary power net from gate to the nearby related strap
-- #12207 [open] drt: corner spacing patches run only when the technology has a MINSTEP rule (hasCornerSpacingConstraint_ is set by min-step constraints)
-- #12203 [open] drt: LEF58_MAXSPACING via-swap fallback skips updateDRNet, so the worker reports markers for a via that is not in the design
-- #12200 [open] drt: after the LEF58_MAXSPACING pin-access re-run, a worker whose box overlaps a pin but holds none of its new access points aborts with DRT-1231
-- #12199 [open] drt: LEF58_MAXSPACING repair aborts with DRT-0073 on an already clean route when the avoided via class is the only one that fits a pin
+- #12503 [open] web: viewer crashes when tiles are drawn while a console command changes the db
+- #12483 [open] Detailed routing fails with DRT-0073 for ANALOG_EN pins on sky130_fd_io__top_gpiov2 GPIO pads
+- #12340 [closed] drt: checkConnectivity's "Objs not visited" list leaves out unreached pins
+- #11016 [open] RCX logs should be enhanced
+- #4872 [open] Create an IP Checker Utility
+- #7042 [open] bazel: make use of filegroups and don't rely on symbolic links
+- #10409 [open] bazel: Multiple targets using the same source or exporting the same header.
+- #11022 [open] Journaling/Undo for inter-chip parasitics
+- #3605 [closed] check_placement should generate a loadable error file
+- #12378 [open] RFC: `openroad -backing_file <filestem>`: paging space the job brings with it, no root needed
+- #12446 [open] `repair_antennas` undoes mirroring of unrelated cells
+- #12462 [open] Bazel build fails on branch 26Q4 due to a SHA-256 mismatch when downloading sv-lang
+- #12170 [closed] rsz: repairNetWire wire-split length computed in float cancels to 0 for weak drivers (loops on 26Q1, RSZ-0170 on master)
+- #11265 [open] Fixed Ram Generation.
+- #12414 [closed] CI: odb generated code fails Clang-Tidy-Bazel (C-style casts) but cannot be edited
+- #11926 [closed] LEF58_SPACINGTABLE with a SAMEMASK table and the normal table in one property is dropped (and how SAMEMASK is handled)
+- #12250 [closed] repair_clock_inverters segfaults when a clock inverter's output pin carries a dbModNet (hierarchical flow)
+- #12338 [closed] drt: operator<<(frBlockObject) recurses forever on a block or master term, so checkConnectivity hangs instead of reporting DRT-0206
+- #12449 [open] check_drc interpretation of EXCEPTEOL clause of CORNERSPACING is incorrect
+- #12171 [closed] grt: pad pin with shapes on several layers gets its connection on the bond-pad layer; port on the pad pin is routed as a separate pin
+- #12444 [closed] 论文问题提问
+- #11476 [open] request to change policy: only pr-merge votes with a green checkmark
+- #12135 [open] More robust CI: turn off Read the Docs pull request builds; //docs:sphinx_build_test covers them
 - #12191 [open] drt: min-area patch owner search compares the origin-relative patch box with absolute shapes, so patches are dropped
-- #12188 [open] drt: a SAMENET LEF58 cut spacing rule disables different-net checks of the other LEF58 cut spacing rules on the layer
-- #12187 [open] drt: LEF58 cut spacing LAYER rule without CUTCLASS, or without a corner keyword, is never checked
-- #11537 [open] drt: no convergence-based stop; detailed_route runs to -droute_end_iter after the violation count plateaus
-- #11532 [open] drt: is the nightly ISPD run the intended coverage for NEARDRC and the congestion clip growth?
-- #12184 [open] drt maze: modInterLayerCutSpacingCost writes past the grid for a cut just above the top routing layer
-- #12185 [open] cluster_flops swaps two data connections when only the output bundle member order changes
-- #12182 [open] drt LEF58 end-of-line SAMEMASK rule: getEolWithin() returns 0, ignoring WITHIN
-- #12181 [open] drt LEF58 end-of-line MINLENGTH/MAXLENGTH TWOSIDES read from the PARALLELEDGE TWOEDGES flag
-- #12176 [open] odb LEF58_MINIMUMCUT: per-cut-class form never sets isPerCutClass, so drt silently drops the rule
-- #12174 [open] drt: LEF58_SPACING ENDOFLINE ... TOCONCAVECORNER / TONOTCHLENGTH is enforced as plain ENDOFLINE w WITHIN 0, silently
-- #12173 [open] drt: LEF58_SPACING ENDOFLINE MINLENGTH l TWOSIDES is checked one-sided (io passes the TWOEDGES flag as TWOSIDES)
-- #12170 [open] rsz: repairNetWire wire-split length computed in float cancels to 0 for weak drivers (loops on 26Q1, RSZ-0170 on master)
-- #12167 [open] syn: synthesize renumbers a port declared [11:8] to [3:0]
-- #12165 [open] odb: write_def emits ')MASK n' without a space, which read_def then rejects
-- #11973 [closed] rsz: computeSkewBudget clears pin-scoped propagated-clock state
-- #11358 [open] Incremental global placement needs to be timing aware
-- #11324 [open] dpl: checkOneSiteGap is implemented twice and the two disagree at the core edge
-- #12179 [open] Using abc-0.70-yosyshq beneficial with better slack ?
-- #5753 [open] Remove name pattern matching approach to identify buffer types
-- #10256 [open] POLYGON statements dropped from LEF
-- #12161 [open] Renaming toplevel `src/` to `openroad/`
-- #8075 [closed] repair_timing -hold ignores registers sampling clocks
-- #11926 [open] LEF58_SPACINGTABLE with a SAMEMASK table and the normal table in one property is dropped (and how SAMEMASK is handled)
-- #11668 [closed] timing__fmax includes virtual clocks since ORFS added virtual I/O clocks. Intended?
+- #11670 [closed] CTS: Change buffering strategy
+- #4656 [closed] Add "useful skew" optimizations to CTS
+- #12262 [closed] dpl: make diamond recovery more informative, and call it when phase 2 reachs max iterations.
+- #11925 [closed] LEF58_VOLTAGESPACING with several statements in one property is dropped
+- #11488 [open] Convert ORFS save_images.tcl from the Qt GUI to the web viewer
+- #12416 [open] Clock tree vizualizer UI
 
