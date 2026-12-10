@@ -6,7 +6,7 @@
 upstream:
   source: https://github.com/The-OpenROAD-Project/OpenROAD
   ref: master                                      # OpenROAD's default branch is `master`, not `main`
-  commit: f11b4276ba2389e3c7ad9791d1c9518f12453769 # nightly-f11b4276ba23, 2026-11-20; version string set by the build
+  commit: 8ba9977455f9f7e5fdbc1f905cebc49beb5e5fee # nightly-8ba9977455f9, 2026-12-10; version string set by the build
   # ⛔ REQUIRED BY BOTH build systems, measured 2026-09-19 — not a CMake-only step.
   # A Bazel build of a tree without them fails in ANALYSIS, before any compile:
   #   ERROR: no such package 'src/sta': BUILD file not found ...
