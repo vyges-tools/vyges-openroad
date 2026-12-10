@@ -4,12 +4,12 @@
     {
       "commit": "8ba9977455f9f7e5fdbc1f905cebc49beb5e5fee",
       "short": "8ba9977455f9",
-      "version": "nightly-8ba9977455f9",
+      "version": "2026.12.0",
       "date": "2026-12-10",
-      "channel": "nightly",
+      "channel": "release",
       "image_ref": "ghcr.io/vyges-tools/vyges-openroad:sha-8ba9977455f9",
-      "image_digest": "sha256:65a25ac7fda44af8ea5cab2297eafa42a9d0c56e4b21abbec51088073de044a9",
-      "tarball_url": ""
+      "image_digest": "sha256:d3ba61d5fa5c03d91e4c7f1b1ad48dd46097ba454cdf042232fb7aafa109d380",
+      "tarball_url": "https://github.com/vyges-tools/vyges-openroad/releases/download/2026.12.0/vyges-openroad-2026.12.0-g8ba9977455f9-linux-x86_64.tar.gz"
     },
     {
       "commit": "820cce0035a76a4e4103b04b5f06ceeeb3947b3e",
