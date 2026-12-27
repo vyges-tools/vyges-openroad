@@ -2,6 +2,16 @@
   "schema": "vyges-openroad-index/1.0",
   "builds": [
     {
+      "commit": "aad5f907386493326dedd085760a0046e173ba5d",
+      "short": "aad5f9073864",
+      "version": "nightly-aad5f9073864",
+      "date": "2026-12-27",
+      "channel": "nightly",
+      "image_ref": "ghcr.io/vyges-tools/vyges-openroad:sha-aad5f9073864",
+      "image_digest": "sha256:223831d987d7446530beb54cf8ed0c55b209eafa54a7fe8518ab89a54eeeaf15",
+      "tarball_url": ""
+    },
+    {
       "commit": "2908364e2659eb147f4323d8184b9c79e0592e63",
       "short": "2908364e2659",
       "version": "nightly-2908364e2659",
